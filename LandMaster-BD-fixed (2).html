@@ -1,0 +1,1714 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b5f59"><title>LandMaster BD · ভূমি জরিপ ও পরিমাপ</title><style>:root {
+  color-scheme: light;
+  --bg: #f4f7f8;
+  --panel: #ffffff;
+  --panel-2: #f7fafb;
+  --text: #102a35;
+  --muted: #627782;
+  --line: #e2eaed;
+  --primary: #0b5f59;
+  --primary-2: #0f766e;
+  --primary-soft: #e6f4f1;
+  --accent: #d99a42;
+  --danger: #b83a42;
+  --shadow: 0 12px 32px rgba(18, 54, 64, .07);
+  --radius: 17px;
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Inter', sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1b20;
+  --panel: #14262d;
+  --panel-2: #192e36;
+  --text: #e8f1f3;
+  --muted: #9db0b7;
+  --line: #29414a;
+  --primary: #6bd0b8;
+  --primary-2: #49bca5;
+  --primary-soft: #183c3a;
+  --accent: #f1bd72;
+  --danger: #ef7881;
+  --shadow: 0 14px 34px rgba(0,0,0,.22);
+}
+* { box-sizing: border-box; }
+html, body { margin:0; min-height:100%; background:var(--bg); color:var(--text); }
+body { font-size:15px; }
+button, input, select, textarea { font:inherit; }
+button { cursor:pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid color-mix(in srgb, var(--primary) 35%, transparent); outline-offset:2px; }
+#app { min-height:100vh; }
+.shell { min-height:100vh; display:grid; grid-template-columns:260px minmax(0,1fr); }
+.sidebar { background:var(--panel); border-right:1px solid var(--line); padding:22px 15px; display:flex; flex-direction:column; gap:22px; position:sticky; top:0; height:100vh; overflow:auto; z-index:20; }
+.brand { display:flex; align-items:center; gap:11px; padding:2px 8px 13px; border-bottom:1px solid var(--line); }
+.brand-mark { width:42px;height:42px;border-radius:13px;background:var(--primary);display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 6px 15px rgba(11,95,89,.2); }
+.brand-title { font-weight:700; letter-spacing:-.2px; font-size:17px; line-height:1.2; }
+.brand-sub { font-family:Inter,sans-serif;font-size:10px;color:var(--muted);letter-spacing:.7px;margin-top:3px; }
+.nav-group-title { color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:0 10px 7px; }
+.nav-list { display:grid;gap:4px; }
+.nav-item { border:0;background:transparent;color:var(--muted);padding:10px 11px;border-radius:11px;text-align:left;display:flex;align-items:center;gap:11px;width:100%;transition:.16s; }
+.nav-item:hover { background:var(--panel-2);color:var(--text); }
+.nav-item.active { background:var(--primary-soft);color:var(--primary);font-weight:700; }
+.nav-ico { width:24px;text-align:center;font-size:17px; }
+.sidebar-bottom { margin-top:auto;display:grid;gap:10px; }
+.storage-pill { background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px; }
+.online-dot { width:8px;height:8px;background:#28a879;border-radius:50%;box-shadow:0 0 0 4px rgba(40,168,121,.11); }
+.main { min-width:0;padding:24px clamp(16px,3vw,38px) 40px; }
+.topbar { display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px; }
+.crumb { font-size:12px;color:var(--muted);margin-bottom:4px; }
+.page-heading { font-size:25px;font-weight:700;line-height:1.2;letter-spacing:-.3px;margin:0; }
+.page-subtitle { font-size:13px;color:var(--muted);margin-top:5px; }
+.top-actions { display:flex;align-items:center;gap:9px; }
+.project-chip { border:1px solid var(--line);background:var(--panel);padding:8px 12px;border-radius:11px;color:var(--muted);font-size:12px;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.icon-btn { background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:11px;width:39px;height:39px;display:grid;place-items:center; }
+.icon-btn:hover { border-color:var(--primary); }
+.mobile-menu { display:none; }
+.grid { display:grid;gap:16px; }
+.grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.grid-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.card { background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0; }
+.card-flat { box-shadow:none; }
+.card-header { display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px; }
+.card-title { margin:0;font-size:16px;font-weight:700; }
+.card-desc { color:var(--muted);font-size:12px;margin-top:4px;line-height:1.5; }
+.stat-card { display:flex;align-items:flex-start;gap:13px; }
+.stat-icon { width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:var(--primary-soft);font-size:20px;flex:none; }
+.stat-value { font-family:Inter,sans-serif;font-size:23px;font-weight:700;letter-spacing:-.8px;line-height:1.1; }
+.stat-label { color:var(--muted);font-size:12px;margin-top:5px; }
+.tool-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px; }
+.tool-card { background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:11px;min-height:125px;transition:.18s; }
+.tool-card:hover { transform:translateY(-2px);border-color:var(--primary);box-shadow:var(--shadow); }
+.tool-icon { width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--primary-soft);font-size:19px; }
+.tool-name { font-weight:700;font-size:14px;line-height:1.25; }
+.tool-en { color:var(--muted);font-family:Inter,sans-serif;font-size:10px;margin-top:3px; }
+.tool-tag { font-size:10px;color:var(--primary);font-weight:600; }
+.form-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px; }
+.field { display:grid;gap:6px;min-width:0; }
+.field label { font-size:12px;color:var(--muted);font-weight:600; }
+.field input,.field select,.field textarea { border:1px solid var(--line);background:var(--panel-2);color:var(--text);border-radius:10px;padding:10px 11px;width:100%;min-width:0; }
+.field textarea { resize:vertical;min-height:100px; }
+.field input:disabled { opacity:.7; }
+.help { color:var(--muted);font-size:11px;line-height:1.45; }
+.btn { border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 13px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px; }
+.btn:hover { border-color:var(--primary); }
+.btn-primary { background:var(--primary);color:#fff;border-color:var(--primary); }
+:root[data-theme="dark"] .btn-primary { color:#062c29; }
+.btn-primary:hover { filter:brightness(1.06); }
+.btn-danger { color:var(--danger);border-color:color-mix(in srgb,var(--danger) 35%,var(--line)); }
+.btn-small { min-height:31px;padding:6px 9px;font-size:11px; }
+.btn-row { display:flex;gap:8px;flex-wrap:wrap;align-items:center; }
+.result-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px; }
+.result-box { padding:13px;border-radius:12px;background:var(--primary-soft);min-width:0; }
+.result-label { color:var(--muted);font-size:11px; }
+.result-value { font-family:Inter,sans-serif;font-weight:700;font-size:19px;margin-top:4px;overflow-wrap:anywhere; }
+.result-unit { color:var(--muted);font-size:10px;margin-top:3px; }
+.notice { border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel-2);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:12px;line-height:1.5; }
+.notice.success { border-left-color:#28a879; }
+.notice.error { border-left-color:var(--danger); }
+.notice + .notice { margin-top:8px; }
+.divider { border:0;border-top:1px solid var(--line);margin:17px 0; }
+.canvas-wrap { position:relative;background:#f6f8fb;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:300px; }
+.drawing-canvas { width:100%;height:420px;display:block;touch-action:none; }
+.canvas-toolbar { display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:11px; }
+.tool-toggle { border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:9px;padding:7px 10px;font-size:12px; }
+.tool-toggle.active { background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:700; }
+.canvas-caption { display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px; }
+.table-wrap { overflow:auto;border:1px solid var(--line);border-radius:12px; }
+table { width:100%;border-collapse:collapse;font-size:12px;min-width:440px; }
+th,td { padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap; }
+th { background:var(--panel-2);color:var(--muted);font-weight:700; }
+tr:last-child td { border-bottom:0; }
+.mono { font-family:Inter,monospace;font-variant-numeric:tabular-nums; }
+.empty { color:var(--muted);text-align:center;padding:32px 15px;font-size:13px; }
+.owner-row { display:grid;grid-template-columns:1.2fr .8fr .8fr auto;gap:8px;align-items:center;margin-bottom:8px; }
+.owner-row input,.owner-row select { min-width:0;width:100%;padding:9px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--text); }
+.project-row { display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line); }
+.project-row:last-child { border-bottom:0; }
+.project-name { font-weight:700;font-size:13px; }
+.project-meta { color:var(--muted);font-size:11px;margin-top:3px; }
+.toast { position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:50;background:#183b42;color:#fff;border-radius:12px;padding:11px 16px;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.2);max-width:min(90vw,520px); }
+.file-drop { border:1.5px dashed var(--line);background:var(--panel-2);border-radius:13px;padding:22px;text-align:center;color:var(--muted);font-size:12px; }
+.file-drop input { max-width:100%;margin-top:10px; }
+.hidden { display:none !important; }
+.mobile-nav { display:none; }
+.print-area { background:#fff;color:#14252b;padding:28px; }
+@media (max-width:1200px) { .tool-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .grid-4 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:900px) {
+  .shell { grid-template-columns:1fr; }
+  .sidebar { position:fixed;left:0;top:0;bottom:0;height:100dvh;width:275px;transform:translateX(-105%);transition:transform .22s;box-shadow:var(--shadow); }
+  .sidebar.open { transform:translateX(0); }
+  .mobile-menu { display:grid; }
+  .main { padding:16px 16px 90px; }
+  .topbar { margin-bottom:19px; }
+  .mobile-nav { display:grid;position:fixed;bottom:0;left:0;right:0;z-index:18;grid-template-columns:repeat(5,1fr);background:var(--panel);border-top:1px solid var(--line);padding:7px 5px calc(7px + env(safe-area-inset-bottom)); }
+  .mobile-nav button { background:transparent;border:0;color:var(--muted);display:grid;gap:2px;justify-items:center;font-size:9px;padding:4px; }
+  .mobile-nav button span:first-child { font-size:17px; }
+  .mobile-nav button.active { color:var(--primary);font-weight:700; }
+}
+@media (max-width:620px) {
+  .page-heading { font-size:21px; }
+  .project-chip { display:none; }
+  .tool-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
+  .tool-card { min-height:111px;padding:13px; }
+  .grid-2,.grid-3,.grid-4 { grid-template-columns:1fr; }
+  .form-grid { grid-template-columns:1fr; }
+  .result-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .drawing-canvas { height:340px; }
+  .owner-row { grid-template-columns:1fr 1fr; }
+  .owner-row input:first-child { grid-column:1/-1; }
+}
+@media print {
+  body { background:#fff; }
+  .sidebar,.topbar,.mobile-nav,.no-print { display:none !important; }
+  .shell { display:block; }
+  .main { padding:0; }
+  #print-report { display:block !important; }
+}
+@media print {
+  body * { visibility: hidden !important; }
+  #print-report, #print-report * { visibility: visible !important; }
+  #print-report { position: absolute; inset: 0; display:block !important; width:100%; padding:20px; }
+  #print-report table { width:100%;border-collapse:collapse; }
+  #print-report th,#print-report td { border:1px solid #ccd5d8;padding:7px; }
+}
+</style></head><body><div id="app" aria-live="polite"></div><noscript>JavaScript চালু করুন।</noscript><div id="lm-runtime-error" style="display:none;margin:16px;padding:16px;color:#7f1d1d;background:#fff7f7;font:14px system-ui"></div><script>
+(function(){try{localStorage.setItem("__t","1");localStorage.removeItem("__t")}catch(e){const m={};const f={getItem:k=>m[k]??null,setItem:(k,v)=>m[k]=String(v),removeItem:k=>delete m[k],clear:()=>Object.keys(m).forEach(k=>delete m[k]),key:i=>Object.keys(m)[i]??null,get length(){return Object.keys(m).length}};try{Object.defineProperty(window,"localStorage",{value:f,configurable:true})}catch(_){}}})();
+function showErr(t){const b=document.getElementById("lm-runtime-error");if(b){b.style.display="block";b.textContent=t}}
+window.addEventListener("error",e=>showErr("JavaScript error: "+e.message));window.addEventListener("unhandledrejection",e=>showErr("Startup error: "+String(e.reason)));
+const __MODULES=Object.create(null);__MODULES["src/core/geometry.js"] = (() => {
+/**
+ * LandMaster BD geometry core.
+ * All coordinates use a caller-defined linear unit; areas use its square.
+ * Pure functions only: no DOM, browser storage, or UI dependencies.
+ */
+
+const EPSILON = 1e-9;
+const RAD = Math.PI / 180;
+
+function finiteNumber(value, label = 'value') {
+  const n = Number(value);
+  if (!Number.isFinite(n)) throw new Error(`${label} must be a finite number.`);
+  return n;
+}
+
+function positiveNumber(value, label = 'value') {
+  const n = finiteNumber(value, label);
+  if (n <= 0) throw new Error(`${label} must be greater than zero.`);
+  return n;
+}
+
+function normalisePoints(points, minCount = 3) {
+  if (!Array.isArray(points) || points.length < minCount) {
+    throw new Error(`At least ${minCount} coordinate points are required.`);
+  }
+  const clean = points.map((p, i) => {
+    if (!p || typeof p !== 'object') throw new Error(`Point ${i + 1} is invalid.`);
+    return { x: finiteNumber(p.x, `Point ${i + 1} X`), y: finiteNumber(p.y, `Point ${i + 1} Y`) };
+  });
+  if (clean.length > 1 && distance(clean[0], clean.at(-1)) < EPSILON) clean.pop();
+  if (clean.length < minCount) throw new Error(`At least ${minCount} distinct points are required.`);
+  for (let i = 0; i < clean.length; i++) {
+    if (distance(clean[i], clean[(i + 1) % clean.length]) < EPSILON) {
+      throw new Error(`Adjacent points ${i + 1} and ${(i + 1) % clean.length + 1} are coincident.`);
+    }
+  }
+  return clean;
+}
+
+function distance(a, b) {
+  return Math.hypot(b.x - a.x, b.y - a.y);
+}
+
+function signedPolygonArea(inputPoints) {
+  const points = normalisePoints(inputPoints);
+  let sum = 0;
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i], q = points[(i + 1) % points.length];
+    sum += p.x * q.y - q.x * p.y;
+  }
+  return sum / 2;
+}
+
+function polygonArea(points) {
+  return Math.abs(signedPolygonArea(points));
+}
+
+function polygonPerimeter(inputPoints) {
+  const points = normalisePoints(inputPoints);
+  return points.reduce((sum, p, i) => sum + distance(p, points[(i + 1) % points.length]), 0);
+}
+
+function cross(a, b, c) {
+  return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+}
+
+function onSegment(a, b, p) {
+  return Math.abs(cross(a, b, p)) < EPSILON &&
+    p.x >= Math.min(a.x, b.x) - EPSILON && p.x <= Math.max(a.x, b.x) + EPSILON &&
+    p.y >= Math.min(a.y, b.y) - EPSILON && p.y <= Math.max(a.y, b.y) + EPSILON;
+}
+
+function segmentsIntersect(a, b, c, d) {
+  const o1 = cross(a, b, c), o2 = cross(a, b, d);
+  const o3 = cross(c, d, a), o4 = cross(c, d, b);
+  if (((o1 > EPSILON && o2 < -EPSILON) || (o1 < -EPSILON && o2 > EPSILON)) &&
+      ((o3 > EPSILON && o4 < -EPSILON) || (o3 < -EPSILON && o4 > EPSILON))) return true;
+  return onSegment(a, b, c) || onSegment(a, b, d) || onSegment(c, d, a) || onSegment(c, d, b);
+}
+
+function validateSimplePolygon(inputPoints) {
+  const points = normalisePoints(inputPoints);
+  const n = points.length;
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      if (j === i || j === (i + 1) % n || i === (j + 1) % n) continue;
+      if (segmentsIntersect(points[i], points[(i + 1) % n], points[j], points[(j + 1) % n])) {
+        throw new Error(`Boundary crosses itself between edges ${i + 1} and ${j + 1}.`);
+      }
+    }
+  }
+  if (polygonArea(points) < EPSILON) throw new Error('Polygon area is zero or too small.');
+  return points;
+}
+
+function isConvexPolygon(inputPoints) {
+  const points = validateSimplePolygon(inputPoints);
+  let sign = 0;
+  for (let i = 0; i < points.length; i++) {
+    const v = cross(points[i], points[(i + 1) % points.length], points[(i + 2) % points.length]);
+    if (Math.abs(v) < EPSILON) continue;
+    const s = Math.sign(v);
+    if (sign && s !== sign) return false;
+    sign = s;
+  }
+  return sign !== 0;
+}
+
+function interiorAngles(points) {
+  const polygon = validateSimplePolygon(points);
+  const orientation = Math.sign(signedPolygonArea(polygon));
+  return polygon.map((p, i) => {
+    const prev = polygon[(i - 1 + polygon.length) % polygon.length];
+    const next = polygon[(i + 1) % polygon.length];
+    const u = { x: prev.x - p.x, y: prev.y - p.y };
+    const v = { x: next.x - p.x, y: next.y - p.y };
+    const denom = Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y);
+    const cos = Math.max(-1, Math.min(1, (u.x * v.x + u.y * v.y) / denom));
+    let angle = Math.acos(cos) / RAD;
+    // A reflex vertex has an interior angle greater than 180 degrees.
+    if (cross(prev, p, next) * orientation < 0) angle = 360 - angle;
+    return angle;
+  });
+}
+
+function polygonMetrics(points) {
+  const polygon = validateSimplePolygon(points);
+  return {
+    area: polygonArea(polygon),
+    perimeter: polygonPerimeter(polygon),
+    sides: polygon.map((p, i) => distance(p, polygon[(i + 1) % polygon.length])),
+    angles: interiorAngles(polygon),
+    signedArea: signedPolygonArea(polygon),
+  };
+}
+
+function triangleSSS(a, b, c) {
+  a = positiveNumber(a, 'Side a'); b = positiveNumber(b, 'Side b'); c = positiveNumber(c, 'Side c');
+  if (a + b <= c + EPSILON || a + c <= b + EPSILON || b + c <= a + EPSILON) {
+    throw new Error('These side lengths cannot form a triangle (triangle inequality failed).');
+  }
+  const s = (a + b + c) / 2;
+  const area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+  const angleA = Math.acos(Math.max(-1, Math.min(1, (b*b + c*c - a*a) / (2*b*c)))) / RAD;
+  const angleB = Math.acos(Math.max(-1, Math.min(1, (a*a + c*c - b*b) / (2*a*c)))) / RAD;
+  const angleC = 180 - angleA - angleB;
+  return { sides: [a, b, c], angles: [angleA, angleB, angleC], area, perimeter: a + b + c, method: "Heron's formula + cosine rule" };
+}
+
+function triangleSAS(a, includedAngleDeg, b) {
+  a = positiveNumber(a, 'Side a'); b = positiveNumber(b, 'Side b');
+  const angle = finiteNumber(includedAngleDeg, 'Included angle');
+  if (angle <= 0 || angle >= 180) throw new Error('Included angle must be between 0° and 180°.');
+  const c = Math.sqrt(a*a + b*b - 2*a*b*Math.cos(angle * RAD));
+  const result = triangleSSS(a, b, c);
+  return { ...result, area: 0.5 * a * b * Math.sin(angle * RAD), method: 'SAS: ½ab sin(C)' };
+}
+
+function triangleASA(sideBetween, angleA, angleB) {
+  const c = positiveNumber(sideBetween, 'Known side');
+  const A = finiteNumber(angleA, 'Angle A'), B = finiteNumber(angleB, 'Angle B');
+  if (A <= 0 || B <= 0 || A + B >= 180) throw new Error('Angles must be positive and their sum must be less than 180°.');
+  const C = 180 - A - B;
+  const a = c * Math.sin(A * RAD) / Math.sin(C * RAD);
+  const b = c * Math.sin(B * RAD) / Math.sin(C * RAD);
+  return { ...triangleSSS(a, b, c), angles: [A, B, C], method: 'ASA: sine rule' };
+}
+
+function triangleAAS(knownSide, angleA, angleB, sideOpposite) {
+  const s = positiveNumber(knownSide, 'Known side');
+  const A = finiteNumber(angleA, 'Angle A'), B = finiteNumber(angleB, 'Angle B');
+  const knownOpposite = sideOpposite === 'A' ? A : B;
+  const other = sideOpposite === 'A' ? B : A;
+  if (A <= 0 || B <= 0 || A + B >= 180) throw new Error('Angles must be positive and their sum must be less than 180°.');
+  const C = 180 - A - B;
+  const c = s * Math.sin(C * RAD) / Math.sin(knownOpposite * RAD);
+  const a = c * Math.sin(A * RAD) / Math.sin(C * RAD);
+  const b = c * Math.sin(B * RAD) / Math.sin(C * RAD);
+  return { ...triangleSSS(a, b, c), angles: [A, B, C], method: 'AAS: sine rule' };
+}
+
+function triangleRight(base, height) {
+  const a = positiveNumber(base, 'Base'), b = positiveNumber(height, 'Height');
+  const c = Math.hypot(a, b);
+  return { ...triangleSSS(a, b, c), area: a * b / 2, method: 'Right triangle: ½ × base × height' };
+}
+
+function circleIntersections(p0, r0, p1, r1) {
+  const d = distance(p0, p1);
+  if (d < EPSILON || d > r0 + r1 + EPSILON || d < Math.abs(r0 - r1) - EPSILON) {
+    throw new Error('The supplied sides and diagonal cannot form the required triangles.');
+  }
+  const x = (r0*r0 - r1*r1 + d*d) / (2*d);
+  const h2 = r0*r0 - x*x;
+  if (h2 < -1e-7) throw new Error('No real corner position exists for these measurements.');
+  const h = Math.sqrt(Math.max(0, h2));
+  const ux = (p1.x - p0.x) / d, uy = (p1.y - p0.y) / d;
+  const base = { x: p0.x + x*ux, y: p0.y + x*uy };
+  return [
+    { x: base.x - h*uy, y: base.y + h*ux },
+    { x: base.x + h*uy, y: base.y - h*ux },
+  ];
+}
+
+/**
+ * Construct a convex quadrilateral from consecutive sides AB, BC, CD, DA
+ * and diagonal AC. This is determinate when both constituent triangles exist.
+ */
+function quadrilateralFromSidesDiagonal(AB, BC, CD, DA, AC) {
+  const a = positiveNumber(AB, 'AB'), b = positiveNumber(BC, 'BC');
+  const c = positiveNumber(CD, 'CD'), d = positiveNumber(DA, 'DA');
+  const diagonal = positiveNumber(AC, 'Diagonal AC');
+  const A = { x: 0, y: 0 }, C = { x: diagonal, y: 0 };
+  const Bcandidates = circleIntersections(A, a, C, b);
+  const Dcandidates = circleIntersections(A, d, C, c);
+  const B = Bcandidates.find(p => p.y >= -EPSILON) || Bcandidates[0];
+  const D = Dcandidates.find(p => p.y <= EPSILON) || Dcandidates[1];
+  const points = [A, B, C, D];
+  const metrics = polygonMetrics(points);
+  if (!isConvexPolygon(points)) throw new Error('These measurements do not produce a convex quadrilateral in the selected side order.');
+  const triangle1 = triangleSSS(a, b, diagonal);
+  const triangle2 = triangleSSS(d, c, diagonal);
+  return {
+    points,
+    sides: [a, b, c, d],
+    angles: metrics.angles,
+    perimeter: metrics.perimeter,
+    area: triangle1.area + triangle2.area,
+    diagonal,
+    triangleAreas: [triangle1.area, triangle2.area],
+    method: 'Diagonal AC decomposed into triangles ABC and ACD',
+  };
+}
+
+function maximumQuadrilateralAreaFromSides(a, b, c, d) {
+  [a, b, c, d] = [a, b, c, d].map((v, i) => positiveNumber(v, `Side ${i + 1}`));
+  const s = (a + b + c + d) / 2;
+  if (s <= Math.max(a, b, c, d) + EPSILON) throw new Error('These four sides cannot form a non-degenerate quadrilateral.');
+  return { area: Math.sqrt((s-a)*(s-b)*(s-c)*(s-d)), method: 'Brahmagupta: maximum area for a cyclic quadrilateral' };
+}
+
+function circleMetrics(radius) {
+  const r = positiveNumber(radius, 'Radius');
+  return { area: Math.PI*r*r, circumference: 2*Math.PI*r, diameter: 2*r };
+}
+
+function ellipseMetrics(a, b) {
+  a = positiveNumber(a, 'Semi-major axis'); b = positiveNumber(b, 'Semi-minor axis');
+  const area = Math.PI*a*b;
+  // Ramanujan's second approximation for perimeter.
+  const h = ((a-b)**2) / ((a+b)**2);
+  const perimeter = Math.PI*(a+b)*(1 + (3*h)/(10 + Math.sqrt(4 - 3*h)));
+  return { area, perimeter, semiMajor: Math.max(a,b), semiMinor: Math.min(a,b), perimeterApproximate: true };
+}
+
+function sectorMetrics(radius, angleDeg) {
+  const r = positiveNumber(radius, 'Radius'), angle = finiteNumber(angleDeg, 'Angle');
+  if (angle < 0 || angle > 360) throw new Error('Sector angle must be between 0° and 360°.');
+  return { area: Math.PI*r*r*angle/360, arcLength: 2*Math.PI*r*angle/360, chord: 2*r*Math.sin(angle*RAD/2) };
+}
+
+function segmentMetrics(radius, angleDeg) {
+  const r = positiveNumber(radius, 'Radius'), angle = finiteNumber(angleDeg, 'Central angle');
+  if (angle < 0 || angle > 360) throw new Error('Central angle must be between 0° and 360°.');
+  const theta = angle * RAD;
+  const sector = r*r*theta/2;
+  const triangle = r*r*Math.sin(theta)/2;
+  return { area: sector - triangle, sectorArea: sector, triangleArea: triangle, arcLength: r*theta };
+}
+
+function trapeziumMetrics(a, b, height) {
+  a = positiveNumber(a, 'Parallel side a'); b = positiveNumber(b, 'Parallel side b'); height = positiveNumber(height, 'Height');
+  return { area: (a+b)*height/2 };
+}
+
+function semiCircleMetrics(radius) {
+  const { area, circumference, diameter } = circleMetrics(radius);
+  return { area: area/2, curvedLength: circumference/2, perimeterIncludingDiameter: circumference/2 + diameter };
+}
+
+function quarterCircleMetrics(radius) {
+  const { area, circumference, diameter } = circleMetrics(radius);
+  return { area: area/4, curvedLength: circumference/4, perimeterIncludingRadii: circumference/4 + diameter };
+}
+
+function trapezoidalRule(offsets, interval) {
+  const ys = offsets.map((v, i) => finiteNumber(v, `Offset ${i + 1}`));
+  const h = positiveNumber(interval, 'Chain interval');
+  if (ys.length < 2) throw new Error('At least two offsets are required.');
+  if (ys.some(v => v < 0)) throw new Error('Offsets for land area must not be negative.');
+  return h * (ys[0]/2 + ys.slice(1, -1).reduce((a,b) => a+b, 0) + ys.at(-1)/2);
+}
+
+function simpsonsRule(offsets, interval) {
+  const ys = offsets.map((v, i) => finiteNumber(v, `Offset ${i + 1}`));
+  const h = positiveNumber(interval, 'Chain interval');
+  if (ys.length < 3 || (ys.length - 1) % 2 !== 0) throw new Error("Simpson's 1/3 rule requires an odd number of offsets (an even number of equal intervals)." );
+  if (ys.some(v => v < 0)) throw new Error('Offsets for land area must not be negative.');
+  let sum = ys[0] + ys.at(-1);
+  for (let i = 1; i < ys.length - 1; i++) sum += (i % 2 ? 4 : 2) * ys[i];
+  return h * sum / 3;
+}
+
+return {EPSILON, finiteNumber, positiveNumber, normalisePoints, distance, signedPolygonArea, polygonArea, polygonPerimeter, validateSimplePolygon, isConvexPolygon, interiorAngles, polygonMetrics, triangleSSS, triangleSAS, triangleASA, triangleAAS, triangleRight, quadrilateralFromSidesDiagonal, maximumQuadrilateralAreaFromSides, circleMetrics, ellipseMetrics, sectorMetrics, segmentMetrics, trapeziumMetrics, semiCircleMetrics, quarterCircleMetrics, trapezoidalRule, simpsonsRule};
+})();
+__MODULES["src/core/division.js"] = (() => {
+const { validateSimplePolygon, isConvexPolygon, polygonArea, finiteNumber, positiveNumber } = __MODULES["src/core/geometry.js"];
+
+function clipHalfPlane(points, nx, ny, limit, keepLess) {
+  const inside = p => keepLess ? nx*p.x + ny*p.y <= limit + 1e-9 : nx*p.x + ny*p.y >= limit - 1e-9;
+  const output = [];
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i], b = points[(i + 1) % points.length];
+    const ia = inside(a), ib = inside(b);
+    if (ia && ib) output.push({ ...b });
+    else if (ia && !ib) {
+      const da = nx*a.x + ny*a.y, db = nx*b.x + ny*b.y;
+      const t = (limit - da) / (db - da);
+      output.push({ x: a.x + t*(b.x-a.x), y: a.y + t*(b.y-a.y) });
+    } else if (!ia && ib) {
+      const da = nx*a.x + ny*a.y, db = nx*b.x + ny*b.y;
+      const t = (limit - da) / (db - da);
+      output.push({ x: a.x + t*(b.x-a.x), y: a.y + t*(b.y-a.y) });
+      output.push({ ...b });
+    }
+  }
+  // Remove duplicated vertices created where the clipping line passes through a corner.
+  return output.filter((p, i) => {
+    const prev = output[(i - 1 + output.length) % output.length];
+    return Math.hypot(p.x-prev.x, p.y-prev.y) > 1e-8;
+  });
+}
+
+/**
+ * Divide a convex polygon into sequential strips with requested area ratios.
+ * The strip direction is the normal angle in degrees (0° means vertical cuts).
+ * Convexity is enforced because a single simple polygon ring cannot represent
+ * disconnected results from clipping an arbitrary concave parcel.
+ */
+function divideConvexPolygon(inputPoints, requestedRatios, angleDeg = 0) {
+  const points = validateSimplePolygon(inputPoints);
+  if (!isConvexPolygon(points)) {
+    throw new Error('Automatic straight-strip division currently requires a convex parcel. For concave parcels, split the boundary into convex parcels first.');
+  }
+  if (!Array.isArray(requestedRatios) || requestedRatios.length < 2) throw new Error('Enter at least two portion shares.');
+  const ratios = requestedRatios.map((v, i) => positiveNumber(v, `Share ${i + 1}`));
+  const totalRatio = ratios.reduce((s, v) => s + v, 0);
+  const shares = ratios.map(v => v / totalRatio);
+  const angle = finiteNumber(angleDeg, 'Division angle') * Math.PI / 180;
+  const nx = Math.cos(angle), ny = Math.sin(angle);
+  const projections = points.map(p => nx*p.x + ny*p.y);
+  const min = Math.min(...projections), max = Math.max(...projections);
+  const totalArea = polygonArea(points);
+  let remaining = points.map(p => ({ ...p }));
+  let previousLimit = min - 1e-7;
+  const pieces = [];
+  let cumulativeShare = 0;
+
+  for (let i = 0; i < shares.length - 1; i++) {
+    cumulativeShare += shares[i];
+    const targetCumulativeArea = totalArea * cumulativeShare;
+    let lo = previousLimit, hi = max;
+    for (let iteration = 0; iteration < 90; iteration++) {
+      const mid = (lo + hi) / 2;
+      const clipped = clipHalfPlane(points, nx, ny, mid, true);
+      const area = clipped.length >= 3 ? polygonArea(clipped) : 0;
+      if (area < targetCumulativeArea) lo = mid; else hi = mid;
+      if (Math.abs(area - targetCumulativeArea) <= Math.max(1e-10, totalArea*1e-11)) { lo = mid; hi = mid; break; }
+    }
+    const limit = (lo + hi) / 2;
+    const piece = clipHalfPlane(remaining, nx, ny, limit, true);
+    remaining = clipHalfPlane(remaining, nx, ny, limit, false);
+    if (piece.length < 3 || remaining.length < 3) throw new Error('Division produced a degenerate portion. Try a different line direction.');
+    pieces.push({ points: piece, area: polygonArea(piece), share: shares[i] });
+    previousLimit = limit;
+  }
+  pieces.push({ points: remaining, area: polygonArea(remaining), share: shares.at(-1) });
+  const summedArea = pieces.reduce((s, piece) => s + piece.area, 0);
+  const error = summedArea - totalArea;
+  const tolerance = Math.max(1e-7, totalArea * 1e-8);
+  if (Math.abs(error) > tolerance) throw new Error(`Partition validation failed: area mismatch ${error}.`);
+  return {
+    pieces,
+    originalArea: totalArea,
+    dividedArea: summedArea,
+    remainingArea: totalArea - summedArea,
+    error,
+    tolerance,
+    directionDegrees: angleDeg,
+    validated: true,
+  };
+}
+
+return {divideConvexPolygon};
+})();
+__MODULES["src/core/units.js"] = (() => {
+/** Unit factors are square feet per unit. Profile values are editable by users. */
+const DEFAULT_UNIT_PROFILE = {
+  id: 'bd-custom-baseline',
+  name: 'বাংলাদেশ — editable baseline (Dhaka katha; Chattogram traditional chain)',
+  units: {
+    sqft: { label: 'Square feet', bn: 'বর্গফুট', sqft: 1 },
+    sqm: { label: 'Square metre', bn: 'বর্গমিটার', sqft: 10.7639104167 },
+    sqyd: { label: 'Square yard', bn: 'বর্গগজ', sqft: 9 },
+    decimal: { label: 'Decimal / Shotok', bn: 'শতক / ডেসিমেল', sqft: 435.6 },
+    katha: { label: 'Katha', bn: 'কাঠা', sqft: 720 },
+    bigha: { label: 'Bigha', bn: 'বিঘা', sqft: 14400 },
+    acre: { label: 'Acre', bn: 'একর', sqft: 43560 },
+    hectare: { label: 'Hectare', bn: 'হেক্টর', sqft: 107639.104167 },
+    gonda: { label: 'Gonda (40-decimal kani ÷ 20)', bn: 'গণ্ডা', sqft: 871.2 },
+    ana: { label: 'Ana (provisional: 1/16 katha)', bn: 'আনা (অস্থায়ী)', sqft: 45 },
+    kora: { label: 'Kora (gonda ÷ 4)', bn: 'কড়া', sqft: 217.8 },
+    kranti: { label: 'Kranti (kora ÷ 3)', bn: 'ক্রান্তি', sqft: 72.6 },
+    til: { label: 'Til (kranti ÷ 20)', bn: 'তিল', sqft: 3.63 },
+  },
+  note: 'Katha, Bigha and traditional sub-units vary by locality and land-record convention. Verify the factors used in the relevant Mouza/registry office. Ana is a provisional area convention here; edit it to match local practice.',
+};
+
+function convertArea(value, fromUnit, toUnit, profile = DEFAULT_UNIT_PROFILE) {
+  const amount = Number(value);
+  if (!Number.isFinite(amount)) throw new Error('Enter a valid numeric land amount.');
+  if (amount < 0) throw new Error('Land area cannot be negative.');
+  const from = profile.units[fromUnit], to = profile.units[toUnit];
+  if (!from || !to || !(from.sqft > 0) || !(to.sqft > 0)) throw new Error('Unknown or invalid area unit.');
+  return amount * from.sqft / to.sqft;
+}
+
+function convertToAllUnits(value, fromUnit, profile = DEFAULT_UNIT_PROFILE) {
+  const sqft = convertArea(value, fromUnit, 'sqft', profile);
+  return Object.fromEntries(Object.entries(profile.units).map(([key, unit]) => [key, sqft / unit.sqft]));
+}
+
+function formatArea(value, digits = 4) {
+  if (!Number.isFinite(value)) return '—';
+  return new Intl.NumberFormat('en-IN', { maximumFractionDigits: digits }).format(value);
+}
+
+return {DEFAULT_UNIT_PROFILE, convertArea, convertToAllUnits, formatArea};
+})();
+__MODULES["src/core/bengali.js"] = (() => {
+const BN = '০১২৩৪৫৬৭৮৯';
+
+function toBengaliDigits(value) {
+  return String(value).replace(/[0-9]/g, d => BN[Number(d)]);
+}
+
+function toEnglishDigits(value) {
+  return String(value).replace(/[০-৯]/g, d => String(BN.indexOf(d)));
+}
+
+const UNDER_HUNDRED = [
+  'শূন্য','এক','দুই','তিন','চার','পাঁচ','ছয়','সাত','আট','নয়',
+  'দশ','এগারো','বারো','তেরো','চৌদ্দ','পনেরো','ষোলো','সতেরো','আঠারো','উনিশ',
+  'বিশ','একুশ','বাইশ','তেইশ','চব্বিশ','পঁচিশ','ছাব্বিশ','সাতাশ','আটাশ','ঊনত্রিশ',
+  'ত্রিশ','একত্রিশ','বত্রিশ','তেত্রিশ','চৌত্রিশ','পঁয়ত্রিশ','ছত্রিশ','সাঁইত্রিশ','আটত্রিশ','ঊনচল্লিশ',
+  'চল্লিশ','একচল্লিশ','বিয়াল্লিশ','তেতাল্লিশ','চুয়াল্লিশ','পঁয়তাল্লিশ','ছেচল্লিশ','সাতচল্লিশ','আটচল্লিশ','ঊনপঞ্চাশ',
+  'পঞ্চাশ','একান্ন','বাহান্ন','তিপ্পান্ন','চুয়ান্ন','পঞ্চান্ন','ছাপ্পান্ন','সাতান্ন','আটান্ন','ঊনষাট',
+  'ষাট','একষট্টি','বাষট্টি','তেষট্টি','চৌষট্টি','পঁয়ষট্টি','ছেষট্টি','সাতষট্টি','আটষট্টি','ঊনসত্তর',
+  'সত্তর','একাত্তর','বাহাত্তর','তিয়াত্তর','চুয়াত্তর','পঁচাত্তর','ছিয়াত্তর','সাতাত্তর','আটাত্তর','ঊনআশি',
+  'আশি','একাশি','বিরাশি','তিরাশি','চুরাশি','পঁচাশি','ছিয়াশি','সাতাশি','আটাশি','ঊননব্বই',
+  'নব্বই','একানব্বই','বিরানব্বই','তিরানব্বই','চুরানব্বই','পঁচানব্বই','ছিয়ানব্বই','সাতানব্বই','আটানব্বই','নিরানব্বই',
+];
+const HUNDREDS = ['','একশ','দুইশ','তিনশ','চারশ','পাঁচশ','ছয়শ','সাতশ','আটশ','নয়শ'];
+
+function underThousand(n) {
+  const hundreds = Math.floor(n/100), rest = n%100;
+  return [hundreds ? HUNDREDS[hundreds] : '', rest ? UNDER_HUNDRED[rest] : ''].filter(Boolean).join(' ');
+}
+
+function numberToBengaliWords(input) {
+  const raw = toEnglishDigits(input).trim().replace(/,/g, '');
+  if (!/^-?\d+(\.\d+)?$/.test(raw)) throw new Error('Enter a valid number to convert into Bengali words.');
+  const negative = raw.startsWith('-');
+  const unsigned = negative ? raw.slice(1) : raw;
+  const [integerPart, decimalPart] = unsigned.split('.');
+  let n = BigInt(integerPart);
+  if (n > 999999999999n) throw new Error('Number-to-words supports values up to 999,999,999,999.');
+  if (n === 0n) return `${negative ? 'ঋণাত্মক ' : ''}শূন্য${decimalPart ? ' দশমিক ' + decimalPart.split('').map(d => UNDER_HUNDRED[Number(d)]).join(' ') : ''}`;
+  const chunks = [
+    ['খরব', 100000000000n],
+    ['আরব', 1000000000n],
+    ['কোটি', 10000000n],
+    ['লক্ষ', 100000n],
+    ['হাজার', 1000n],
+  ];
+  const out = [];
+  for (const [label, size] of chunks) {
+    if (n >= size) {
+      const count = Number(n / size);
+      out.push(`${underThousand(count)} ${label}`);
+      n %= size;
+    }
+  }
+  if (n > 0n) out.push(underThousand(Number(n)));
+  const result = `${negative ? 'ঋণাত্মক ' : ''}${out.join(' ')}`;
+  return decimalPart ? `${result} দশমিক ${decimalPart.split('').map(d => UNDER_HUNDRED[Number(d)]).join(' ')}` : result;
+}
+
+return {toBengaliDigits, toEnglishDigits, numberToBengaliWords};
+})();
+__MODULES["src/core/files.js"] = (() => {
+const { finiteNumber } = __MODULES["src/core/geometry.js"];
+
+function parseCSV(text) {
+  const input = String(text ?? '').replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [], field = '', quoted = false;
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (quoted) {
+      if (ch === '"' && input[i+1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && input[i+1] === '\n') i++;
+      row.push(field); field = '';
+      if (row.some(v => v.trim() !== '')) rows.push(row);
+      row = [];
+    } else field += ch;
+  }
+  row.push(field);
+  if (row.some(v => v.trim() !== '')) rows.push(row);
+  if (!rows.length) return { headers: [], rows: [] };
+  const headers = rows[0].map((h, i) => h.trim() || `Column ${i+1}`);
+  return { headers, rows: rows.slice(1).map(r => headers.map((_, i) => r[i] ?? '')) };
+}
+
+function mapCoordinateRows(parsed, mapping) {
+  const { headers, rows } = parsed;
+  const index = key => typeof mapping[key] === 'number' ? mapping[key] : headers.indexOf(mapping[key]);
+  const ix = index('x'), iy = index('y'), iz = mapping.z == null ? -1 : index('z'), ip = mapping.point == null ? -1 : index('point');
+  if (ix < 0 || iy < 0) throw new Error('Select both Easting/X and Northing/Y columns.');
+  return rows.map((r, i) => {
+    const x = finiteNumber(r[ix], `Row ${i+2} Easting/X`);
+    const y = finiteNumber(r[iy], `Row ${i+2} Northing/Y`);
+    const z = iz >= 0 && r[iz] !== '' ? finiteNumber(r[iz], `Row ${i+2} Elevation`) : null;
+    return { point: ip >= 0 && r[ip] !== '' ? r[ip] : String(i+1), x, y, z };
+  });
+}
+
+function parseXYZ(text) {
+  const lines = String(text).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const rows = lines.map((line, i) => {
+    const parts = line.split(/[\s,;]+/);
+    if (parts.length < 2) throw new Error(`Line ${i+1} needs at least X and Y coordinates.`);
+    return { point: String(i+1), x: finiteNumber(parts[0], `Line ${i+1} X`), y: finiteNumber(parts[1], `Line ${i+1} Y`), z: parts[2] == null ? null : finiteNumber(parts[2], `Line ${i+1} Z`) };
+  });
+  return rows;
+}
+
+function pointsToCSV(points) {
+  const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  return ['Point,Easting,Northing,Elevation', ...points.map(p => [p.point, p.x, p.y, p.z ?? ''].map(esc).join(','))].join('\r\n');
+}
+
+function pair(code, value) { return `${code}\n${value}\n`; }
+
+function pointsToDXF(points, { closed = false, layer = 'BOUNDARY' } = {}) {
+  if (!Array.isArray(points) || points.length < 2) throw new Error('At least two points are required for DXF export.');
+  const safeLayer = String(layer).replace(/[\r\n]/g, '').slice(0, 64) || 'BOUNDARY';
+  let dxf = '';
+  dxf += pair(0, 'SECTION') + pair(2, 'HEADER') + pair(9, '$ACADVER') + pair(1, 'AC1015') + pair(0, 'ENDSEC');
+  dxf += pair(0, 'SECTION') + pair(2, 'TABLES');
+  dxf += pair(0, 'TABLE') + pair(2, 'LAYER') + pair(70, 1);
+  dxf += pair(0, 'LAYER') + pair(2, safeLayer) + pair(70, 0) + pair(62, 7) + pair(6, 'CONTINUOUS');
+  dxf += pair(0, 'ENDTAB') + pair(0, 'ENDSEC');
+  dxf += pair(0, 'SECTION') + pair(2, 'ENTITIES');
+  dxf += pair(0, 'LWPOLYLINE') + pair(8, safeLayer) + pair(90, points.length) + pair(70, closed ? 1 : 0);
+  for (const p of points) { dxf += pair(10, Number(p.x).toFixed(6)) + pair(20, Number(p.y).toFixed(6)); }
+  dxf += pair(0, 'ENDSEC') + pair(0, 'EOF');
+  return dxf;
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.style.display = 'none';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function downloadText(text, filename, type = 'text/plain;charset=utf-8') {
+  downloadBlob(new Blob([text], { type }), filename);
+}
+
+return {parseCSV, mapCoordinateRows, parseXYZ, pointsToCSV, pointsToDXF, downloadBlob, downloadText};
+})();
+__MODULES["src/core/storage.js"] = (() => {
+const DB_NAME = 'landmaster-bd';
+const DB_VERSION = 1;
+const STORE = 'projects';
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in globalThis)) return reject(new Error('IndexedDB unavailable'));
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(STORE)) {
+        const store = db.createObjectStore(STORE, { keyPath: 'id' });
+        store.createIndex('updatedAt', 'updatedAt');
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('Could not open IndexedDB'));
+  });
+}
+
+async function idbRequest(mode, action) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, mode);
+    const store = tx.objectStore(STORE);
+    let request;
+    try { request = action(store); } catch (error) { db.close(); reject(error); return; }
+    tx.oncomplete = () => { db.close(); resolve(request?.result); };
+    tx.onerror = () => { db.close(); reject(tx.error || new Error('Storage transaction failed')); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error('Storage transaction aborted')); };
+  });
+}
+
+function fallbackRead() {
+  try { return JSON.parse(localStorage.getItem('landmaster-projects') || '[]'); }
+  catch { return []; }
+}
+function fallbackWrite(projects) { localStorage.setItem('landmaster-projects', JSON.stringify(projects)); }
+
+async function listProjects() {
+  try { return await idbRequest('readonly', store => store.getAll()) || []; }
+  catch { return fallbackRead().sort((a,b) => b.updatedAt - a.updatedAt); }
+}
+
+async function saveProject(project) {
+  const now = Date.now();
+  const item = { ...project, createdAt: project.createdAt || now, updatedAt: now };
+  try { await idbRequest('readwrite', store => store.put(item)); }
+  catch {
+    const all = fallbackRead();
+    const i = all.findIndex(p => p.id === item.id);
+    if (i >= 0) all[i] = item; else all.push(item);
+    fallbackWrite(all);
+  }
+  return item;
+}
+
+async function deleteProject(id) {
+  try { await idbRequest('readwrite', store => store.delete(id)); }
+  catch { fallbackWrite(fallbackRead().filter(p => p.id !== id)); }
+}
+
+async function getProject(id) {
+  try { return await idbRequest('readonly', store => store.get(id)); }
+  catch { return fallbackRead().find(p => p.id === id) || null; }
+}
+
+function createProject(name = 'নতুন জরিপ প্রকল্প') {
+  return {
+    id: globalThis.crypto?.randomUUID?.() || `lm-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    name,
+    notes: '',
+    owner: '',
+    drawing: { points: [], scaleMPerUnit: 1 },
+    calculations: {},
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+  };
+}
+
+return {listProjects, saveProject, deleteProject, getProject, createProject};
+})();
+__MODULES["src/ui/drawing-canvas.js"] = (() => {
+const { distance, polygonArea, polygonPerimeter, interiorAngles, validateSimplePolygon } = __MODULES["src/core/geometry.js"];
+
+class DrawingCanvas {
+  constructor(canvas, options = {}) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.points = options.points || [];
+    this.tool = 'draw';
+    this.closed = false;
+    this.scaleMPerUnit = Number(options.scaleMPerUnit ?? 1);
+    this.zoom = 1;
+    this.tx = 0;
+    this.ty = 0;
+    this.grid = true;
+    this.labels = true;
+    this.background = null;
+    this.selected = -1;
+    this.calibrationPoints = [];
+    this.onCalibrate = options.onCalibrate || (() => {});
+    this.history = [];
+    this.redoHistory = [];
+    this.onChange = options.onChange || (() => {});
+    this.drag = null;
+    this.resizeObserver = new ResizeObserver(() => this.resize());
+    this.resizeObserver.observe(canvas);
+    this.bindEvents();
+    this.resize();
+  }
+
+  destroy() {
+    this.resizeObserver?.disconnect();
+    if (this.background?.url) URL.revokeObjectURL(this.background.url);
+    this.canvas.removeEventListener('pointerdown', this.pointerDown);
+    this.canvas.removeEventListener('pointermove', this.pointerMove);
+    this.canvas.removeEventListener('pointerup', this.pointerUp);
+    this.canvas.removeEventListener('pointercancel', this.pointerUp);
+  }
+
+  saveHistory() {
+    this.history.push({ points: this.points.map(p => ({ ...p })), closed: this.closed });
+    if (this.history.length > 100) this.history.shift();
+    this.redoHistory = [];
+  }
+
+  setPoints(points, closed = false) {
+    this.saveHistory();
+    this.points = points.map(p => ({ x: Number(p.x), y: Number(p.y) }));
+    this.closed = Boolean(closed);
+    this.render();
+    this.onChange(this.snapshot());
+  }
+
+  snapshot() { return { points: this.points.map(p => ({ ...p })), closed: this.closed, scaleMPerUnit: this.scaleMPerUnit }; }
+
+  setTool(tool) { this.tool = tool; this.calibrationPoints=[]; this.canvas.style.cursor = tool === 'pan' ? 'grab' : tool === 'select' ? 'default' : 'crosshair'; this.render(); }
+  setScale(value) { const n = Number(value); if (Number.isFinite(n) && n > 0) { this.scaleMPerUnit = n; this.render(); this.onChange(this.snapshot()); } }
+  setGrid(value) { this.grid = Boolean(value); this.render(); }
+  setLabels(value) { this.labels = Boolean(value); this.render(); }
+  closeBoundary() { if (this.points.length >= 3 && !this.closed) { this.saveHistory(); this.closed = true; this.render(); this.onChange(this.snapshot()); } }
+  undo() { if (!this.history.length) return; this.redoHistory.push({ points:this.points.map(p=>({...p})), closed:this.closed }); const prev=this.history.pop(); this.points=prev.points; this.closed=prev.closed; this.render(); this.onChange(this.snapshot()); }
+  redo() { if (!this.redoHistory.length) return; this.history.push({ points:this.points.map(p=>({...p})), closed:this.closed }); const next=this.redoHistory.pop(); this.points=next.points; this.closed=next.closed; this.render(); this.onChange(this.snapshot()); }
+  clear() { if(this.points.length){this.saveHistory();this.points = []; this.closed = false; this.selected = -1; this.render(); this.onChange(this.snapshot());} }
+  zoomBy(factor, center) {
+    const x = center?.x ?? this.canvas.clientWidth/2;
+    const y = center?.y ?? this.canvas.clientHeight/2;
+    const before = this.toWorld(x, y);
+    this.zoom = Math.max(0.2, Math.min(8, this.zoom * factor));
+    this.tx = x - before.x*this.zoom; this.ty = y - before.y*this.zoom;
+    this.render();
+  }
+  fit() {
+    this.zoom = 1; this.tx = 0; this.ty = 0;
+    const bounds = [];
+    if (this.background?.image) {
+      bounds.push({x:0,y:0},{x:this.background.image.naturalWidth,y:this.background.image.naturalHeight});
+    }
+    bounds.push(...this.points);
+    if (bounds.length) {
+      const xs = bounds.map(p => p.x), ys = bounds.map(p => p.y);
+      const minX=Math.min(...xs), maxX=Math.max(...xs), minY=Math.min(...ys), maxY=Math.max(...ys);
+      const w=Math.max(1,maxX-minX), h=Math.max(1,maxY-minY);
+      const sx=this.canvas.clientWidth/(w*1.08), sy=this.canvas.clientHeight/(h*1.08);
+      this.zoom=Math.max(.05,Math.min(12,Math.min(sx,sy)));
+      this.tx=(this.canvas.clientWidth-(minX+maxX)*this.zoom)/2;
+      this.ty=(this.canvas.clientHeight-(minY+maxY)*this.zoom)/2;
+    }
+    this.render();
+  }
+
+  setBackgroundData(dataUrl) {
+    const image = new Image();
+    image.onload = () => {
+      if (this.background?.url) URL.revokeObjectURL(this.background.url);
+      this.background = { image, url: null };
+      this.fit();
+    };
+    image.onerror = () => { throw new Error('Could not restore the stored map background.'); };
+    image.src = dataUrl;
+  }
+
+  setBackground(file) {
+    if (this.background?.url) URL.revokeObjectURL(this.background.url);
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => { this.background = { image, url }; this.fit(); };
+    image.onerror = () => { URL.revokeObjectURL(url); this.background = null; throw new Error('Could not load the selected map image.'); };
+    image.src = url;
+  }
+
+  resize() {
+    const rect = this.canvas.getBoundingClientRect();
+    const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+    this.canvas.width = Math.max(1, Math.round(rect.width*dpr));
+    this.canvas.height = Math.max(1, Math.round(rect.height*dpr));
+    this.dpr = dpr;
+    this.render();
+  }
+
+  toWorld(sx, sy) { return { x: (sx-this.tx)/this.zoom, y: (sy-this.ty)/this.zoom }; }
+  toScreen(x, y) { return { x: x*this.zoom+this.tx, y: y*this.zoom+this.ty }; }
+  pointerPosition(event) {
+    const rect = this.canvas.getBoundingClientRect();
+    return { x: event.clientX-rect.left, y: event.clientY-rect.top };
+  }
+  nearestPoint(screen, threshold = 17) {
+    let nearest=-1, min=Infinity;
+    this.points.forEach((p,i) => {
+      const q=this.toScreen(p.x,p.y), d=Math.hypot(q.x-screen.x,q.y-screen.y);
+      if (d<min) { min=d; nearest=i; }
+    });
+    return min <= threshold ? nearest : -1;
+  }
+
+  bindEvents() {
+    this.pointerDown = event => {
+      event.preventDefault(); this.canvas.setPointerCapture?.(event.pointerId);
+      const pos=this.pointerPosition(event);
+      const pan = this.tool==='pan' || event.button===1 || event.shiftKey;
+      if (pan) { this.drag={kind:'pan', start:pos, tx:this.tx, ty:this.ty}; this.canvas.style.cursor='grabbing'; return; }
+      if (this.tool==='calibrate') {
+        this.calibrationPoints.push(this.toWorld(pos.x,pos.y));
+        if (this.calibrationPoints.length===2) {
+          const measuredUnits=distance(this.calibrationPoints[0],this.calibrationPoints[1]);
+          this.onCalibrate(measuredUnits);
+          this.calibrationPoints=[];
+        }
+        this.render(); return;
+      }
+      const nearest=this.nearestPoint(pos);
+      if (this.tool==='select' && nearest>=0) { this.selected=nearest; this.drag={kind:'point', index:nearest, before:{points:this.points.map(p=>({...p})),closed:this.closed}}; this.render(); return; }
+      if (this.tool==='draw') {
+        this.saveHistory();
+        const world=this.toWorld(pos.x,pos.y);
+        this.points.push(world); this.closed=false;
+        this.render(); this.onChange(this.snapshot());
+      }
+    };
+    this.pointerMove = event => {
+      if (!this.drag) return;
+      const pos=this.pointerPosition(event);
+      if (this.drag.kind==='pan') {
+        this.tx=this.drag.tx+(pos.x-this.drag.start.x);
+        this.ty=this.drag.ty+(pos.y-this.drag.start.y);
+      } else if (this.drag.kind==='point') {
+        const p=this.toWorld(pos.x,pos.y); this.points[this.drag.index]=p;
+      }
+      this.render();
+    };
+    this.pointerUp = () => {
+      if (this.drag?.kind==='point') { this.history.push(this.drag.before); this.onChange(this.snapshot()); }
+      this.drag=null;
+      this.canvas.style.cursor=this.tool==='pan'?'grab':this.tool==='select'?'default':'crosshair';
+    };
+    this.canvas.addEventListener('pointerdown', this.pointerDown);
+    this.canvas.addEventListener('pointermove', this.pointerMove);
+    this.canvas.addEventListener('pointerup', this.pointerUp);
+    this.canvas.addEventListener('pointercancel', this.pointerUp);
+  }
+
+  render() {
+    if (!this.ctx || !this.canvas.width) return;
+    const ctx=this.ctx, w=this.canvas.width/this.dpr, h=this.canvas.height/this.dpr;
+    ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle='#f6f8fb'; ctx.fillRect(0,0,w,h);
+    if (this.grid) {
+      ctx.save(); ctx.strokeStyle='rgba(69,91,117,.09)'; ctx.lineWidth=1;
+      const step=30*this.zoom;
+      if (step>7) {
+        const startX=((this.tx%step)+step)%step, startY=((this.ty%step)+step)%step;
+        for(let x=startX;x<w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+        for(let y=startY;y<h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+      }
+      ctx.restore();
+    }
+    ctx.save(); ctx.setTransform(this.dpr*this.zoom,0,0,this.dpr*this.zoom,this.dpr*this.tx,this.dpr*this.ty);
+    if (this.background?.image) {
+      ctx.globalAlpha=.82; ctx.drawImage(this.background.image,0,0,this.background.image.naturalWidth,this.background.image.naturalHeight); ctx.globalAlpha=1;
+    }
+    if (this.calibrationPoints.length) {
+      ctx.fillStyle='#d97706';ctx.strokeStyle='#fff';ctx.lineWidth=2/this.zoom;
+      this.calibrationPoints.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,7/this.zoom,0,Math.PI*2);ctx.fill();ctx.stroke();});
+      if(this.calibrationPoints.length===2){ctx.beginPath();ctx.moveTo(this.calibrationPoints[0].x,this.calibrationPoints[0].y);ctx.lineTo(this.calibrationPoints[1].x,this.calibrationPoints[1].y);ctx.strokeStyle='#d97706';ctx.stroke();}
+    }
+    if (this.points.length) {
+      ctx.beginPath(); ctx.moveTo(this.points[0].x,this.points[0].y);
+      for(let i=1;i<this.points.length;i++) ctx.lineTo(this.points[i].x,this.points[i].y);
+      if(this.closed && this.points.length>=3) ctx.closePath();
+      ctx.lineWidth=2/this.zoom; ctx.strokeStyle='#0f766e'; ctx.stroke();
+      if(this.closed && this.points.length>=3){ctx.fillStyle='rgba(15,118,110,.14)';ctx.fill();}
+      this.points.forEach((p,i)=>{
+        ctx.beginPath();ctx.arc(p.x,p.y,5.2/this.zoom,0,Math.PI*2);
+        ctx.fillStyle=i===this.selected?'#d97706':'#0f766e';ctx.fill();
+        ctx.lineWidth=1.3/this.zoom;ctx.strokeStyle='#fff';ctx.stroke();
+        ctx.font=`${12/this.zoom}px sans-serif`;ctx.fillStyle='#183149';ctx.fillText(String(i+1),p.x+8/this.zoom,p.y-8/this.zoom);
+      });
+      if(this.labels && this.points.length>=2){
+        const count=this.closed?this.points.length:this.points.length-1;
+        ctx.font=`${11/this.zoom}px sans-serif`;ctx.fillStyle='#243b53';
+        for(let i=0;i<count;i++){
+          const a=this.points[i],b=this.points[(i+1)%this.points.length], mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+          const d=distance(a,b)*this.scaleMPerUnit;
+          ctx.fillText(`${d.toFixed(2)} m`,mid.x,mid.y-8/this.zoom);
+        }
+      }
+    }
+    ctx.restore();
+    const badge=this.metrics();
+    ctx.save();ctx.fillStyle='rgba(255,255,255,.92)';ctx.strokeStyle='#d9e2ec';ctx.lineWidth=1;
+    ctx.beginPath();ctx.roundRect(12,12,Math.min(260,w-24),50,10);ctx.fill();ctx.stroke();
+    ctx.font='12px sans-serif';ctx.fillStyle='#486581';
+    const area=badge.area==null?'Boundary not closed':`Area ${badge.area.toFixed(2)} m²`;
+    ctx.fillText(`${this.points.length} points  ·  ${area}`,22,32);
+    ctx.fillText(`Scale: ${this.scaleMPerUnit} m / unit`,22,49);ctx.restore();
+  }
+
+  metrics() {
+    if (!this.closed || this.points.length<3) return { area:null, perimeter:null };
+    try {
+      const a=polygonArea(this.points), p=polygonPerimeter(this.points);
+      return { area:a*this.scaleMPerUnit*this.scaleMPerUnit, perimeter:p*this.scaleMPerUnit };
+    } catch { return { area:null, perimeter:null }; }
+  }
+
+  exportPNG() {
+    return new Promise((resolve,reject)=>this.canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Canvas PNG export failed.')),'image/png'));
+  }
+}
+
+return {DrawingCanvas};
+})();
+__MODULES["src/app.js"] = (() => {
+const {
+  polygonMetrics, validateSimplePolygon, triangleSSS, triangleSAS, triangleASA,
+  triangleAAS, triangleRight, quadrilateralFromSidesDiagonal,
+  maximumQuadrilateralAreaFromSides, circleMetrics, ellipseMetrics,
+  sectorMetrics, segmentMetrics, trapeziumMetrics, semiCircleMetrics,
+  quarterCircleMetrics, trapezoidalRule, simpsonsRule, distance,
+} = __MODULES["src/core/geometry.js"];
+const { divideConvexPolygon } = __MODULES["src/core/division.js"];
+const { DEFAULT_UNIT_PROFILE, convertArea, convertToAllUnits, formatArea } = __MODULES["src/core/units.js"];
+const { toBengaliDigits, toEnglishDigits, numberToBengaliWords } = __MODULES["src/core/bengali.js"];
+const { parseCSV, mapCoordinateRows, parseXYZ, pointsToCSV, pointsToDXF, downloadText, downloadBlob } = __MODULES["src/core/files.js"];
+const { listProjects, saveProject, deleteProject, createProject } = __MODULES["src/core/storage.js"];
+const { DrawingCanvas } = __MODULES["src/ui/drawing-canvas.js"];
+
+const root = document.querySelector('#app');
+const UNIT_KEYS = Object.keys(DEFAULT_UNIT_PROFILE.units);
+const TOOLS = [
+  ['measurement','📐','ভূমি পরিমাপ','Land Measurement','মাপুন'],
+  ['division','🧩','জমি বণ্টন','Land Division','পরিমাপ ইঞ্জিন'],
+  ['quadrilateral','⬡','চতুর্ভুজ ক্যালকুলেটর','Quadrilateral','জ্যামিতি'],
+  ['triangle','△','ত্রিভুজ ক্যালকুলেটর','Triangle','জ্যামিতি'],
+  ['irregular','〰','অনিয়মিত জমি','Irregular Land','জ্যামিতি'],
+  ['curves','◉','বৃত্ত ও উপবৃত্ত','Circle & Ellipse','জ্যামিতি'],
+  ['mouza','🗺','মৌজা ম্যাপ পরিমাপ','Mouza Map','ড্রয়িং'],
+  ['totalstation','⌖','টোটাল স্টেশন','Total Station','ডেটা টুল'],
+  ['khatian','📜','খতিয়ান ক্যালকুলেটর','Khatian','মালিকানা'],
+  ['units','⇄','ভূমির একক রূপান্তর','Unit Converter','একক'],
+  ['bengali','অ','বাংলা কনভার্টার','Bengali Converter','টেক্সট'],
+  ['pdf','▧','PDF / ইমেজ কনভার্টার','PDF & Image','ফাইল'],
+  ['cad','✎','CAD ড্রয়িং ওয়ার্কস্পেস','CAD Workspace','ড্রয়িং'],
+  ['projects','▣','সংরক্ষিত প্রকল্প','Saved Projects','প্রকল্প'],
+  ['settings','⚙','সেটিংস','Settings','সিস্টেম'],
+  ['reports','▤','রিপোর্ট তৈরি','Reports','প্রিন্ট'],
+];
+const NAV_GROUPS = [
+  { title:'কাজের ক্ষেত্র', ids:['measurement','division','quadrilateral','triangle','irregular','curves'] },
+  { title:'ম্যাপ ও ডেটা', ids:['mouza','cad','totalstation','pdf'] },
+  { title:'ভূমি রেকর্ড', ids:['khatian','units','bengali'] },
+  { title:'প্রকল্প ও সিস্টেম', ids:['projects','reports','settings'] },
+];
+const state = {
+  view:'home', sidebarOpen:false, theme:localStorage.getItem('lm-theme') || 'light',
+  project:null, projects:[], drawing:null, drawingStats:null,
+  quadResult:null, triangleResult:null, divisionResult:null,
+  tsParsed:null, tsPoints:[], khatianResult:null,
+  unitProfile:loadUnitProfile(), toastTimer:null, autoSaveTimer:null,
+  triMode:'SSS', curveMode:'circle', irregularResult:null,
+};
+
+function loadUnitProfile() {
+  try {
+    const saved=JSON.parse(localStorage.getItem('lm-unit-profile')||'null');
+    if (!saved?.units) return structuredClone(DEFAULT_UNIT_PROFILE);
+    return saved;
+  } catch { return structuredClone(DEFAULT_UNIT_PROFILE); }
+}
+function esc(value) { return String(value ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmt(value, digits=3) { return Number.isFinite(value) ? new Intl.NumberFormat('en-IN',{maximumFractionDigits:digits}).format(value) : '—'; }
+function selected(a,b) { return a===b?'selected':''; }
+function toolInfo(id) { return TOOLS.find(t=>t[0]===id) || ['home','⌂','ড্যাশবোর্ড','Dashboard','']; }
+function titleFor(id=state.view) { return toolInfo(id)[2]; }
+function unitOptions(value='sqm') { return Object.entries(state.unitProfile.units).map(([k,u])=>`<option value="${k}" ${selected(k,value)}>${esc(u.bn)} · ${esc(u.label)}</option>`).join(''); }
+function card(title, body, extra='') { return `<section class="card ${extra}"><div class="card-header"><div><h3 class="card-title">${title}</h3></div></div>${body}</section>`; }
+function resultBox(label,value,unit='') { return `<div class="result-box"><div class="result-label">${label}</div><div class="result-value">${value}</div>${unit?`<div class="result-unit">${unit}</div>`:''}</div>`; }
+function notice(text, type='') { return `<div class="notice ${type}">${text}</div>`; }
+function inputField(label,name,value='',opts={}) {
+  const type=opts.type||'number', step=opts.step||'any', placeholder=opts.placeholder||'';
+  return `<div class="field"><label for="${name}">${label}</label><input id="${name}" name="${name}" type="${type}" ${type==='number'?`step="${step}"`:''} ${opts.min!=null?`min="${opts.min}"`:''} value="${esc(value)}" placeholder="${esc(placeholder)}" ${opts.required?'required':''}></div>`;
+}
+function selectField(label,name,options,value) { return `<div class="field"><label for="${name}">${label}</label><select id="${name}" name="${name}">${options}</select></div>`; }
+function btn(label,action,primary=false,cls='') { return `<button class="btn ${primary?'btn-primary':''} ${cls}" type="button" data-action="${action}">${label}</button>`; }
+function toast(message) {
+  document.querySelector('.toast')?.remove();
+  const el=document.createElement('div');el.className='toast';el.textContent=message;document.body.appendChild(el);
+  clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>el.remove(),3000);
+}
+function setTheme(theme) { state.theme=theme;document.documentElement.dataset.theme=theme;localStorage.setItem('lm-theme',theme); }
+
+async function boot() {
+  setTheme(state.theme);
+  state.projects=await listProjects();
+  state.project=state.projects[0] || createProject('প্রথম জরিপ প্রকল্প');
+  if (!state.projects.length) await saveProject(state.project);
+  state.projects=await listProjects();
+  render();
+  if ('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')) {
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }
+}
+
+function renderShell(content) {
+  const nav= NAV_GROUPS.map(g=>`<div><div class="nav-group-title">${g.title}</div><div class="nav-list">${g.ids.map(id=>{
+    const t=toolInfo(id);return `<button class="nav-item ${state.view===id?'active':''}" type="button" data-nav="${id}"><span class="nav-ico">${t[1]}</span><span>${t[2]}</span></button>`;
+  }).join('')}</div></div>`).join('');
+  const active=toolInfo(state.view);
+  return `<div class="shell">
+    <aside class="sidebar ${state.sidebarOpen?'open':''}" id="sidebar">
+      <div class="brand"><div class="brand-mark">⌖</div><div><div class="brand-title">LandMaster BD</div><div class="brand-sub">LAND SURVEY · MEASUREMENT</div></div></div>
+      <div><div class="nav-group-title">ওভারভিউ</div><div class="nav-list"><button class="nav-item ${state.view==='home'?'active':''}" data-nav="home"><span class="nav-ico">⌂</span>ড্যাশবোর্ড</button></div></div>
+      ${nav}
+      <div class="sidebar-bottom"><div class="storage-pill"><span class="online-dot"></span><span>লোকাল স্টোরেজ · অফলাইন প্রস্তুত</span></div><div class="help">আপনার জরিপের তথ্য এই ডিভাইসেই সংরক্ষিত থাকে। নিয়মিত JSON ব্যাকআপ রাখুন।</div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div style="display:flex;align-items:center;gap:12px;min-width:0"><button class="icon-btn mobile-menu" data-action="menu" aria-label="Menu">☰</button><div><div class="crumb">LandMaster BD / ${state.view==='home'?'Overview':esc(active[2])}</div><h1 class="page-heading">${state.view==='home'?'আপনার জরিপ ডেস্ক':active[2]}</h1><div class="page-subtitle">${state.view==='home'?'ভূমি পরিমাপ, জ্যামিতি ও রেকর্ড ব্যবস্থাপনা':'নির্ভুল হিসাব · পরিমাপের ধাপ · স্থানীয় প্রকল্প সংরক্ষণ'}</div></div></div>
+      <div class="top-actions"><div class="project-chip" title="Current project">▣ ${esc(state.project?.name||'No project')}</div><button class="icon-btn" data-action="theme" title="Toggle theme">${state.theme==='dark'?'☀':'☾'}</button><button class="icon-btn" data-action="quick-save" title="Save project">⇩</button></div></header>
+      ${content}
+    </main>
+    <nav class="mobile-nav">${[['home','⌂','হোম'],['measurement','📐','মাপ'],['division','🧩','বণ্টন'],['cad','✎','CAD'],['projects','▣','প্রকল্প']].map(([id,ico,l])=>`<button class="${state.view===id?'active':''}" data-nav="${id}"><span>${ico}</span><span>${l}</span></button>`).join('')}</nav>
+  </div>`;
+}
+
+function renderHome() {
+  const m=state.project?.drawing?.points?.length || 0;
+  const total=state.project?.drawing?.closed && m>=3 ? (()=>{try{return polygonMetrics(state.project.drawing.points).area*(state.project.drawing.scaleMPerUnit||1)**2}catch{return null}})() : null;
+  const cards=TOOLS.filter(t=>t[0]!=='reports').map(t=>`<button type="button" class="tool-card" data-nav="${t[0]}"><div class="tool-icon">${t[1]}</div><div><div class="tool-name">${t[2]}</div><div class="tool-en">${t[3]}</div></div><div class="tool-tag">${t[4]}</div></button>`).join('');
+  return `<div class="grid grid-3" style="margin-bottom:17px">
+    <div class="card stat-card"><div class="stat-icon">📏</div><div><div class="stat-value">${m}</div><div class="stat-label">বর্তমান ড্রয়িংয়ের বিন্দু</div></div></div>
+    <div class="card stat-card"><div class="stat-icon">▧</div><div><div class="stat-value">${total==null?'—':fmt(total,2)}</div><div class="stat-label">বর্তমান জমির ক্ষেত্রফল · m²</div></div></div>
+    <div class="card stat-card"><div class="stat-icon">▣</div><div><div class="stat-value">${state.projects.length}</div><div class="stat-label">সংরক্ষিত প্রকল্প</div></div></div>
+  </div>
+  <div class="card" style="margin-bottom:17px"><div class="card-header"><div><h2 class="card-title">কাজ শুরু করুন</h2><div class="card-desc">প্রয়োজনীয় মডিউল খুলুন। প্রতিটি হিসাব ইনপুট যাচাই করে ফলাফল ও পদ্ধতি দেখায়।</div></div>${btn('প্রকল্প সংরক্ষণ','quick-save',true)}</div><div class="tool-grid">${cards}</div></div>
+  <div class="grid grid-2"><div class="card"><div class="card-header"><div><h3 class="card-title">সর্বশেষ প্রকল্প</h3><div class="card-desc">এই ডিভাইসে সংরক্ষিত জরিপ কাজ</div></div>${btn('সব প্রকল্প','go-projects')}</div>${state.projects.slice(0,3).map(p=>`<div class="project-row"><div><div class="project-name">${esc(p.name)}</div><div class="project-meta">সর্বশেষ: ${new Date(p.updatedAt).toLocaleString('bn-BD')}</div></div><button class="btn btn-small" data-open-project="${esc(p.id)}">খুলুন</button></div>`).join('') || '<div class="empty">এখনও কোনো প্রকল্প নেই।</div>'}</div>
+    <div class="card"><h3 class="card-title">সঠিক জরিপের নোট</h3><div class="card-desc" style="margin:10px 0 14px">গাণিতিক ফলাফল সঠিক ইনপুট ও পরিমাপের মানের উপর নির্ভরশীল।</div>${notice('চারটি বাহুর দৈর্ঘ্য মাত্র দিয়ে একটি চতুর্ভুজ এককভাবে নির্ধারিত হয় না। ডায়াগোনাল, কোণ বা পর্যাপ্ত স্থানাঙ্ক দিন।')}${notice('স্বয়ংক্রিয় বণ্টন বর্তমানে উত্তল বহুভুজে সরল সমান্তরাল কাট ব্যবহার করে। রাস্তা/প্যাসেজের প্রস্থ আলাদা করে হিসাব করতে হবে।')}${notice('কাঠা, বিঘা ও ঐতিহ্যগত এককের স্থানীয় মান রেকর্ড অফিসে যাচাই করে কাস্টম প্রোফাইলে সেট করুন।')}</div></div>`;
+}
+
+function drawingWorkspace(isMouza=false) {
+  const drawing=state.project.drawing ||= {points:[],scaleMPerUnit:1,closed:false};
+  const points=drawing.points||[];
+  let stats={area:null,perimeter:null};
+  if(drawing.closed&&points.length>=3){try{const m=polygonMetrics(points),s=Number(drawing.scaleMPerUnit||1);stats={area:m.area*s*s,perimeter:m.perimeter*s}}catch{}}
+  return `<div class="grid grid-2" style="grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);align-items:start">
+    <section class="card"><div class="card-header"><div><h3 class="card-title">${isMouza?'মৌজা ম্যাপ ট্রেসিং':'ইন্টারঅ্যাক্টিভ ড্রয়িং বোর্ড'}</h3><div class="card-desc">মাউস বা টাচ দিয়ে বিন্দু বসান। শেষ করতে সীমানা বন্ধ করুন।</div></div><span class="tool-tag">SVG/CANVAS ENGINE</span></div>
+      <div class="canvas-toolbar"><button class="tool-toggle active" data-tool="draw">＋ পয়েন্ট</button><button class="tool-toggle" data-tool="select">↔ পয়েন্ট সরান</button><button class="tool-toggle" data-tool="pan">✋ প্যান</button><button class="tool-toggle" data-tool="calibrate">⊕ স্কেল ক্যালিব্রেট</button><button class="tool-toggle" data-action="close-boundary">সীমানা বন্ধ</button><button class="tool-toggle" data-action="undo-point">↶ Undo</button><button class="tool-toggle" data-action="redo-point">↷ Redo</button><button class="tool-toggle" data-action="toggle-grid">▦ Grid</button><button class="tool-toggle" data-action="clear-drawing">মুছুন</button><button class="tool-toggle" data-action="fit-drawing">Fit</button><button class="tool-toggle" data-action="zoom-in">＋</button><button class="tool-toggle" data-action="zoom-out">−</button></div>
+      <div class="canvas-wrap"><canvas id="survey-canvas" class="drawing-canvas" aria-label="Interactive land plot canvas"></canvas></div>
+      <div class="canvas-caption"><span>পয়েন্ট বসাতে ট্যাপ করুন · পয়েন্ট সরাতে Select নির্বাচন করুন</span><span id="drawing-status">${points.length} পয়েন্ট · ${drawing.closed?'বন্ধ':'খোলা'}</span></div>
+      <div class="divider"></div>
+      <div class="form-grid"><div class="field"><label for="scale-factor">স্কেল · মিটার / ড্রয়িং ইউনিট</label><input id="scale-factor" type="number" min="0.000001" step="any" value="${esc(drawing.scaleMPerUnit??1)}"></div><div class="field"><label for="known-distance">দুই control point-এর প্রকৃত দূরত্ব (m)</label><input id="known-distance" type="number" min="0.000001" step="any" value="100"></div><div class="field" style="grid-column:1/-1"><label>ম্যাপ ব্যাকগ্রাউন্ড</label><input id="map-image" type="file" accept="image/png,image/jpeg,image/webp"></div></div>
+      <div class="help" style="margin-top:7px">স্কেল ক্যালিব্রেট করতে “স্কেল ক্যালিব্রেট” টুল বেছে ম্যাপে পরিচিত baseline-এর দুই প্রান্তে ট্যাপ করুন। জানা দূরত্ব / আঁকা দূরত্ব = m per drawing unit. স্কেল সেট না করে বাস্তব ক্ষেত্রফল ব্যবহার করবেন না।</div>
+    </section>
+    <div class="grid"><section class="card"><h3 class="card-title">পরিমাপ সারাংশ</h3><div id="drawing-stats" class="result-grid" style="margin-top:13px">${resultBox('ক্ষেত্রফল',stats.area==null?'—':fmt(stats.area,3),'m²')}${resultBox('পরিসীমা',stats.perimeter==null?'—':fmt(stats.perimeter,3),'m')}${resultBox('বিন্দু',String(points.length),'টি')}</div><div id="drawing-boundaries" style="margin-top:12px"></div><div class="btn-row" style="margin-top:14px">${btn('PNG এক্সপোর্ট','export-drawing',true)}${btn('JPG এক্সপোর্ট','export-drawing-jpg')}${btn('PDF এক্সপোর্ট','export-drawing-pdf')}${btn('DXF এক্সপোর্ট','export-drawing-dxf')}</div></section>
+      <section class="card"><h3 class="card-title">স্থানাঙ্ক দিয়ে বিন্দু যোগ</h3><div class="card-desc">ড্রয়িং ইউনিটে X ও Y লিখুন।</div><form id="add-point-form" class="form-grid" style="margin-top:12px"><div class="field"><label>X / Easting</label><input name="x" type="number" step="any" required></div><div class="field"><label>Y / Northing</label><input name="y" type="number" step="any" required></div><div style="grid-column:1/-1"> <button class="btn btn-primary" type="submit">বিন্দু যোগ করুন</button></div></form></section>
+      ${isMouza?notice('PDF ফাইলকে আগে JPG/PNG ইমেজে রূপান্তর করুন। উচ্চ রেজোলিউশনের ম্যাপ ইমেজ ব্যাকগ্রাউন্ড হিসেবে বসিয়ে স্কেল সেট করে সীমানা ট্রেস করুন।'):notice('বর্তমান ড্রয়িং প্রকল্পের IndexedDB রেকর্ডে স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়। ব্যাকগ্রাউন্ড ইমেজ আলাদা করে রেখে দিন।')}</div>
+  </div>`;
+}
+
+function renderMeasurement() { return drawingWorkspace(false); }
+function renderQuadrilateral() {
+  const r=state.quadResult || state.project?.calculations?.quadrilateral;
+  return `<div class="grid grid-2"><section class="card"><div class="card-header"><div><h3 class="card-title">চার বাহু ও একটি কর্ণ</h3><div class="card-desc">AB, BC, CD, DA ক্রমানুসারে এবং AC কর্ণ দিন। বাহু চারটি একা যথেষ্ট নয়।</div></div></div>
+    <form id="quad-form" class="form-grid">${inputField('AB · মিটার','qAB','')}${inputField('BC · মিটার','qBC','')}${inputField('CD · মিটার','qCD','')}${inputField('DA · মিটার','qDA','')}${inputField('Diagonal AC · মিটার','qAC','')}<div style="grid-column:1/-1" class="btn-row"><button type="submit" class="btn btn-primary">চতুর্ভুজ হিসাব করুন</button><button type="button" class="btn" data-action="quad-max">সর্বোচ্চ সম্ভাব্য ক্ষেত্রফল</button></div></form>
+    <div style="margin-top:15px">${notice('কর্ণ AC দিয়ে দুইটি SSS ত্রিভুজ তৈরি করা হয়। দুই ত্রিভুজের ক্ষেত্রফল যোগ করে চতুর্ভুজের ক্ষেত্রফল পাওয়া যায়। এটি নির্দিষ্ট ক্রমে একটি উত্তল চতুর্ভুজ পুনর্গঠন করে।')}</div></section>
+    <section class="card"><h3 class="card-title">ফলাফল</h3><div id="quad-result" style="margin-top:12px">${renderQuadResult(r)}</div></section></div>`;
+}
+function renderQuadResult(r) {
+  if(!r) return '<div class="empty">বাহু ও কর্ণ লিখে হিসাব করুন।</div>';
+  if(r.error) return notice(esc(r.error),'error');
+  const angles=r.angles?.map((a,i)=>`<tr><td>${'ABCD'[i]}</td><td class="mono">${fmt(a,3)}°</td></tr>`).join('')||'';
+  return `<div class="result-grid">${resultBox('ক্ষেত্রফল',fmt(r.area,3),'m²')}${resultBox('পরিসীমা',fmt(r.perimeter,3),'m')}${resultBox('কর্ণ AC',fmt(r.diagonal,3),'m')}</div><div class="divider"></div><div class="card-desc">কোণসমূহ</div><div class="table-wrap" style="margin-top:9px"><table><thead><tr><th>শীর্ষ</th><th>অভ্যন্তরীণ কোণ</th></tr></thead><tbody>${angles}</tbody></table></div><div class="help" style="margin-top:10px">পদ্ধতি: ${esc(r.method)}. ${r.triangleAreas?`ত্রিভুজ ক্ষেত্রফল: ${fmt(r.triangleAreas[0],3)} + ${fmt(r.triangleAreas[1],3)} m².`:''}</div>`;
+}
+function renderTriangle() {
+  const mode=state.triMode;
+  let fields='';
+  if(mode==='SSS') fields=`${inputField('বাহু a · মিটার','ta')}${inputField('বাহু b · মিটার','tb')}${inputField('বাহু c · মিটার','tc')}`;
+  if(mode==='SAS') fields=`${inputField('বাহু a · মিটার','ta')}${inputField('অন্তর্ভুক্ত কোণ C · ডিগ্রি','tangle')}${inputField('বাহু b · মিটার','tb')}`;
+  if(mode==='ASA') fields=`${inputField('দুই কোণের মধ্যবর্তী বাহু c · মিটার','tc')}${inputField('কোণ A · ডিগ্রি','tangleA')}${inputField('কোণ B · ডিগ্রি','tangleB')}`;
+  if(mode==='AAS') fields=`${inputField('জানা বাহু · মিটার','tknown')}${inputField('কোণ A · ডিগ্রি','tangleA')}${inputField('কোণ B · ডিগ্রি','tangleB')}${selectField('জানা বাহুটি কোন কোণের বিপরীতে?','topposite','<option value="A">A-এর বিপরীতে</option><option value="B">B-এর বিপরীতে</option>','A')}`;
+  if(mode==='RIGHT') fields=`${inputField('ভূমি · মিটার','tbase')}${inputField('লম্ব · মিটার','theight')}`;
+  return `<div class="grid grid-2"><section class="card"><h3 class="card-title">ত্রিভুজ সমাধান</h3><div class="field" style="margin:12px 0"><label>পরিমাপের ধরন</label><select id="triangle-mode"><option value="SSS" ${selected(mode,'SSS')}>SSS · তিন বাহু</option><option value="SAS" ${selected(mode,'SAS')}>SAS · দুই বাহু ও অন্তর্ভুক্ত কোণ</option><option value="ASA" ${selected(mode,'ASA')}>ASA · দুই কোণ ও মধ্যবর্তী বাহু</option><option value="AAS" ${selected(mode,'AAS')}>AAS · দুই কোণ ও একটি বাহু</option><option value="RIGHT" ${selected(mode,'RIGHT')}>সমকোণী · ভূমি ও লম্ব</option></select></div><form id="triangle-form" class="form-grid">${fields}<div style="grid-column:1/-1"><button type="submit" class="btn btn-primary">ত্রিভুজ হিসাব করুন</button></div></form><div class="help" style="margin-top:12px">SSS-এ Heron সূত্র, SAS-এ ½ab sin(C), এবং ASA/AAS-এ Sine Rule ব্যবহৃত হয়।</div></section><section class="card"><h3 class="card-title">ফলাফল ও কোণ</h3><div id="triangle-result" style="margin-top:12px">${renderTriangleResult(state.triangleResult || state.project?.calculations?.triangle)}</div></section></div>`;
+}
+function renderTriangleResult(r) {
+  if(!r) return '<div class="empty">ত্রিভুজের যথেষ্ট মাপ দিয়ে হিসাব করুন।</div>';
+  if(r.error) return notice(esc(r.error),'error');
+  return `<div class="result-grid">${resultBox('ক্ষেত্রফল',fmt(r.area,3),'m²')}${resultBox('পরিসীমা',fmt(r.perimeter,3),'m')}${resultBox('বাহু a',fmt(r.sides[0],3),'m')}</div><div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>কোণ</th><th>ডিগ্রি</th><th>বাহু</th><th>মিটার</th></tr></thead><tbody>${r.angles.map((a,i)=>`<tr><td>${'ABC'[i]}</td><td>${fmt(a,3)}°</td><td>${'abc'[i]}</td><td>${fmt(r.sides[i],3)}</td></tr>`).join('')}</tbody></table></div><div class="help" style="margin-top:10px">পদ্ধতি: ${esc(r.method)}.</div>`;
+}
+function renderDivision() {
+  const d=state.project.drawing||{};const points=d.points||[];const can=!!d.closed&&points.length>=3;
+  const r=state.divisionResult || state.project?.calculations?.division;
+  return `<div class="grid grid-2"><section class="card"><h3 class="card-title">জমি ভাগ করার নিয়ম</h3><div class="card-desc">বর্তমান Land Measurement / CAD ড্রয়িংয়ের বন্ধ সীমানা ব্যবহার হবে।</div><form id="division-form" style="margin-top:14px" class="form-grid">
+    ${inputField('অংশের সংখ্যা (২–২০)','division-count',2,{min:2})}${inputField('বণ্টন রেখার দিক · ডিগ্রি','division-angle',0)}<div class="field" style="grid-column:1/-1"><label>প্রতিটি অংশের অনুপাত (কমা দিয়ে লিখুন)</label><input name="ratios" id="division-ratios" value="50, 50"><div class="help">উদাহরণ: 50,25,25 অথবা 1,1,2। অনুপাত স্বয়ংক্রিয়ভাবে মোট ১০০%-এ স্বাভাবিকীকরণ হয়।</div></div><div class="btn-row" style="grid-column:1/-1"><button class="btn btn-primary" type="submit">ক্ষেত্রফল অনুযায়ী ভাগ করুন</button><button class="btn" type="button" data-action="use-equal-ratios">সমান ভাগ</button></div></form><div style="margin-top:13px">${can?notice(`বন্ধ বহুভুজ পাওয়া গেছে: ${points.length} শীর্ষবিন্দু। স্কেল ${fmt(d.scaleMPerUnit||1,5)} m/unit.`,'success'):notice('প্রথমে জরিপ ড্রয়িংয়ে অন্তত ৩টি বিন্দু দিয়ে সীমানা বন্ধ করুন।','error')}</div></section>
+    <section class="card"><h3 class="card-title">বণ্টন ফলাফল</h3><div id="division-result">${renderDivisionResult(r)}</div></section></div>`;
+}
+function renderDivisionResult(r) {
+  if(!r) return '<div class="empty">বণ্টন চালালে প্রতিটি প্লটের ক্ষেত্রফল এখানে দেখা যাবে।</div>';
+  if(r.error) return notice(esc(r.error),'error');
+  return `<div class="result-grid">${resultBox('মূল ক্ষেত্রফল',fmt(r.originalArea,4),'ড্রয়িং ইউনিট²')}${resultBox('বণ্টিত ক্ষেত্রফল',fmt(r.dividedArea,4),'ড্রয়িং ইউনিট²')}${resultBox('অবশিষ্ট',fmt(r.remainingArea,8),'ড্রয়িং ইউনিট²')}</div><div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>প্লট</th><th>শেয়ার</th><th>ক্ষেত্রফল (unit²)</th></tr></thead><tbody>${r.pieces.map((p,i)=>`<tr><td>Plot ${i+1}</td><td>${fmt(p.share*100,3)}%</td><td class="mono">${fmt(p.area,6)}</td></tr>`).join('')}</tbody></table></div><div class="notice success" style="margin-top:12px">যাচাই সফল: area difference = ${fmt(r.error,10)}; tolerance = ${fmt(r.tolerance,10)}.</div><div class="help" style="margin-top:8px">বণ্টন রেখার normal angle: ${fmt(r.directionDegrees,2)}°। এখানে ক্ষেত্রফল ড্রয়িং ইউনিট²-এ; বাস্তব এককে রূপান্তর করতে scale² দিয়ে গুণ করুন।</div>`;
+}
+function renderIrregular() {
+  return `<div class="grid grid-2"><section class="card"><h3 class="card-title">স্থানাঙ্কভিত্তিক অনিয়মিত বহুভুজ</h3><div class="card-desc">প্রতি লাইনে X,Y লিখুন। পয়েন্টগুলি সীমানার ক্রমানুসারে দিতে হবে।</div><form id="irregular-form" style="margin-top:12px"><div class="field"><label>স্থানাঙ্ক · X,Y (ড্রয়িং ইউনিট)</label><textarea name="coordinates" id="irregular-coords" spellcheck="false" placeholder="0,0&#10;40,0&#10;35,25&#10;5,20">0,0
+40,0
+35,25
+5,20</textarea></div><div class="btn-row" style="margin-top:10px"><button class="btn btn-primary" type="submit">বহুভুজের ক্ষেত্রফল</button><button class="btn" type="button" data-action="load-irregular-drawing">বর্তমান ড্রয়িং নিন</button></div></form><hr class="divider"><h3 class="card-title">অফসেট পদ্ধতি</h3><form id="offset-form" class="form-grid" style="margin-top:10px"><div class="field"><label>সমান চেইন ব্যবধান</label><input name="interval" type="number" step="any" value="10" required></div><div class="field"><label>রুল</label><select name="rule"><option value="trap">Trapezoidal Rule</option><option value="simpson">Simpson's 1/3 Rule</option></select></div><div class="field" style="grid-column:1/-1"><label>অফসেটসমূহ · কমা দিয়ে লিখুন</label><input name="offsets" value="0,4,6,5,0" required></div><div style="grid-column:1/-1"><button class="btn" type="submit">অফসেট ক্ষেত্রফল হিসাব</button></div></form></section><section class="card"><h3 class="card-title">ফলাফল</h3><div id="irregular-result">${renderIrregularResult(state.irregularResult)}</div></section></div>`;
+}
+function renderIrregularResult(r) {
+  if(!r)return '<div class="empty">স্থানাঙ্ক বা অফসেট দিয়ে হিসাব করুন।</div>';
+  if(r.error)return notice(esc(r.error),'error');
+  if(r.method==='Shoelace formula')return `<div class="result-grid">${resultBox('ক্ষেত্রফল',fmt(r.area,4),'unit²')}${resultBox('পরিসীমা',fmt(r.perimeter,4),'unit')}${resultBox('শীর্ষবিন্দু',r.count,'টি')}</div><div class="help" style="margin-top:10px">Shoelace সূত্র: ½ × |Σ(xᵢyᵢ₊₁ − yᵢxᵢ₊₁)|। স্ব-ছেদকারী সীমানা প্রত্যাখ্যান করা হয়েছে।</div>`;
+  return `<div class="result-grid">${resultBox('ক্ষেত্রফল',fmt(r.area,4),'unit²')}</div><div class="help" style="margin-top:10px">${esc(r.method)} · সমান ব্যবধানের অফসেট। ফলাফল আনুমানিক/নিয়ম-নির্ভর।</div>`;
+}
+function renderCurves() {
+  const m=state.curveMode;
+  let fields='';
+  if(m==='circle'||m==='semi'||m==='quarter')fields=inputField('ব্যাসার্ধ r','cr');
+  if(m==='ellipse')fields=`${inputField('অর্ধ-দীর্ঘ অক্ষ a','ca')}${inputField('অর্ধ-ক্ষুদ্র অক্ষ b','cb')}`;
+  if(m==='sector'||m==='segment')fields=`${inputField('ব্যাসার্ধ r','cr')}${inputField('কেন্দ্রীয় কোণ · ডিগ্রি','cangle')}`;
+  if(m==='trapezium')fields=`${inputField('সমান্তরাল বাহু a','ca')}${inputField('সমান্তরাল বাহু b','cb')}${inputField('উচ্চতা h','ch')}`;
+  if(m==='maxquad')fields=`${inputField('বাহু a','ca')}${inputField('বাহু b','cb')}${inputField('বাহু c','cc')}${inputField('বাহু d','cd')}`;
+  return `<div class="grid grid-2"><section class="card"><h3 class="card-title">জ্যামিতিক ক্যালকুলেটর</h3><div class="field" style="margin:12px 0"><label>আকৃতি</label><select id="curve-mode"><option value="circle" ${selected(m,'circle')}>বৃত্ত</option><option value="sector" ${selected(m,'sector')}>বৃত্তখণ্ড / Sector</option><option value="segment" ${selected(m,'segment')}>বৃত্তীয় Segment</option><option value="ellipse" ${selected(m,'ellipse')}>উপবৃত্ত</option><option value="semi" ${selected(m,'semi')}>অর্ধবৃত্ত</option><option value="quarter" ${selected(m,'quarter')}>চতুর্থাংশ বৃত্ত</option><option value="trapezium" ${selected(m,'trapezium')}>Trapezium</option><option value="maxquad" ${selected(m,'maxquad')}>চার বাহু থেকে সর্বোচ্চ ক্ষেত্রফল</option></select></div><form id="curve-form" class="form-grid">${fields}<div style="grid-column:1/-1"><button class="btn btn-primary" type="submit">হিসাব করুন</button></div></form></section><section class="card"><h3 class="card-title">ফলাফল ও সূত্র</h3><div id="curve-result" class="empty">ইনপুট দিয়ে হিসাব করুন।</div></section></div>`;
+}
+function renderTotalStation() {
+  const p=state.tsParsed;
+  return `<div class="grid grid-2"><section class="card"><h3 class="card-title">কোঅর্ডিনেট ফাইল ইমপোর্ট</h3><div class="file-drop">CSV / TXT / XYZ ফাইল নির্বাচন করুন<input id="ts-file" type="file" accept=".csv,.txt,.xyz,.pts,text/csv,text/plain"></div>${p?`<div class="notice success" style="margin-top:12px">${p.headers.length}টি কলাম · ${p.rows.length}টি ডেটা সারি</div><form id="ts-map-form" class="form-grid" style="margin-top:13px">${['point','x','y','z'].map(key=>`<div class="field"><label>${({point:'Point number',x:'Easting / X',y:'Northing / Y',z:'Elevation / Z'})[key]}</label><select name="${key}"><option value="">— বাদ দিন —</option>${p.headers.map((h,i)=>`<option value="${i}" ${selected(defaultColumn(p.headers,key),i)}>${esc(h)}</option>`).join('')}</select></div>`).join('')}<div style="grid-column:1/-1"><button class="btn btn-primary" type="submit">কলাম ম্যাপ করে পয়েন্ট পড়ুন</button></div></form>`:notice('CSV-তে header row থাকলে কলাম নাম দেখানো হবে। XYZ/PTS text ফাইলে প্রতি লাইনে X Y [Z] ব্যবহার করুন।')}
+    <div class="help" style="margin-top:12px">সমন্বয় ব্যবস্থা / datum / projection এখানে স্বয়ংক্রিয়ভাবে রূপান্তর করা হয় না। আমদানি করা coordinates অপরিবর্তিত রাখা হয়।</div></section>
+    <section class="card"><h3 class="card-title">পয়েন্ট ডেটা ও এক্সপোর্ট</h3><div id="ts-result">${renderTSResult(state.tsPoints)}</div></section></div>`;
+}
+function defaultColumn(headers,key) {
+  const match={point:/point|pt|no|id/i,x:/east|easting|\bx\b/i,y:/north|northing|\by\b/i,z:/elev|height|\bz\b/i}[key];
+  const i=headers.findIndex(h=>match.test(h));
+  if(key==='z'&&i<0)return -1;
+  if(key==='point'&&i<0)return -1;
+  if(i>=0)return i;
+  return key==='x'?0:key==='y'?Math.min(1,headers.length-1):-1;
+}
+function renderTSResult(points) {
+  if(!points?.length)return '<div class="empty">এখনও কোনো টোটাল স্টেশন পয়েন্ট ইমপোর্ট হয়নি।</div>';
+  let metrics=null;if(points.length>=3){try{metrics=polygonMetrics(points.map(p=>({x:p.x,y:p.y})));}catch{}}
+  return `${metrics?`<div class="result-grid">${resultBox('ক্ষেত্রফল',fmt(metrics.area,4),'coordinate unit²')}${resultBox('পরিসীমা',fmt(metrics.perimeter,4),'coordinate unit')}${resultBox('পয়েন্ট',points.length,'টি')}</div>`:notice('কমপক্ষে ৩টি সীমানা পয়েন্ট থাকলে এলাকা হিসাব হবে। পয়েন্টের ক্রমটি boundary order হতে হবে।')}<div class="btn-row" style="margin:12px 0">${btn('CSV Export','ts-export-csv')}${btn('DXF Polyline','ts-export-dxf',true)}${btn('CAD-এ পয়েন্ট পাঠান','ts-to-drawing')}</div><div class="table-wrap"><table><thead><tr><th>Point</th><th>Easting / X</th><th>Northing / Y</th><th>Elevation / Z</th></tr></thead><tbody>${points.slice(0,100).map(p=>`<tr><td>${esc(p.point)}</td><td class="mono">${fmt(p.x,4)}</td><td class="mono">${fmt(p.y,4)}</td><td>${p.z==null?'—':fmt(p.z,3)}</td></tr>`).join('')}</tbody></table></div>${points.length>100?`<div class="help">প্রথম ১০০টি সারি দেখানো হচ্ছে; এক্সপোর্টে সব ${points.length}টি পয়েন্ট থাকবে।</div>`:''}`;
+}
+function renderKhatian() {
+  const r=state.khatianResult || state.project?.calculations?.khatian;
+  return `<div class="grid grid-2"><section class="card"><h3 class="card-title">খতিয়ান ও মালিকানা তথ্য</h3><form id="khatian-form"><div class="form-grid">${inputField('মোট জমি','kh-total','1')}${selectField('জমির একক','kh-unit',unitOptions('acre'),'acre')}${inputField('খতিয়ান নম্বর','kh-khatian','',{type:'text'})}${inputField('দাগ নম্বর','kh-dag','',{type:'text'})}</div><div class="field" style="margin-top:12px"><label>মালিক / অংশীদার</label><div id="owners-list">${ownerRow(0)}</div></div><div class="btn-row"><button type="button" class="btn" data-action="add-owner">＋ মালিক যোগ</button><button type="submit" class="btn btn-primary">মালিকানা হিসাব করুন</button></div></form><div class="help" style="margin-top:12px">প্রত্যেক মালিকের অংশ fraction (যেমন 1/4) অথবা percentage-এ দিন। মোট শেয়ার ১০০%-এর বেশি হলে হিসাব প্রত্যাখ্যান করা হবে।</div></section><section class="card"><h3 class="card-title">মালিকানা বণ্টন</h3><div id="khatian-result">${renderKhatianResult(r)}</div></section></div>`;
+}
+function ownerRow(i,name='',share='',type='fraction') { return `<div class="owner-row" data-owner-row><input name="ownerName" placeholder="মালিকের নাম" value="${esc(name)}"><input name="ownerShare" placeholder="যেমন 1/2 বা 25" value="${esc(share)}"><select name="ownerType"><option value="fraction" ${selected(type,'fraction')}>Fraction</option><option value="percent" ${selected(type,'percent')}>%</option></select><button type="button" class="btn btn-small btn-danger" data-action="remove-owner">−</button></div>`; }
+function renderKhatianResult(r) {
+  if(!r)return '<div class="empty">মালিকদের অংশ দিয়ে হিসাব করুন।</div>';
+  if(r.error)return notice(esc(r.error),'error');
+  return `<div class="result-grid">${resultBox('মোট জমি',fmt(r.total,4),r.unit)}${resultBox('বণ্টিত',fmt(r.allocated,4),r.unit)}${resultBox('অবশিষ্ট',fmt(r.remaining,4),r.unit)}</div><div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>মালিক</th><th>শেয়ার</th><th>জমি (${esc(r.unit)})</th><th>m²</th></tr></thead><tbody>${r.owners.map(o=>`<tr><td>${esc(o.name)}</td><td>${fmt(o.share*100,3)}%</td><td>${fmt(o.area,5)}</td><td>${fmt(o.areaSqm,3)}</td></tr>`).join('')}</tbody></table></div><div class="btn-row" style="margin-top:12px"><button class="btn btn-primary" data-action="print-khatian">প্রিন্ট রিপোর্ট</button></div>`;
+}
+function renderUnits() {
+  return `<div class="grid grid-2"><section class="card"><h3 class="card-title">জমির একক রূপান্তর</h3><form id="unit-form" class="form-grid" style="margin-top:12px">${inputField('পরিমাণ','unit-value','1')}${selectField('থেকে','unit-from',unitOptions('decimal'),'decimal')}${selectField('তে','unit-to',unitOptions('katha'),'katha')}<div style="grid-column:1/-1"><button class="btn btn-primary" type="submit">রূপান্তর করুন</button></div></form><div id="unit-main-result" style="margin-top:14px"></div></section><section class="card"><h3 class="card-title">সব এককে সমমান</h3><div id="unit-all-result" class="empty">পরিমাণ রূপান্তর করলে সব একক দেখাবে।</div></section></div><div style="margin-top:15px">${notice(esc(state.unitProfile.note))}</div>`;
+}
+function renderBengali() {
+  return `<div class="grid grid-2"><section class="card"><h3 class="card-title">অঙ্ক রূপান্তর</h3><div class="field" style="margin:12px 0"><label>ইনপুট সংখ্যা / Text</label><textarea id="bn-input" placeholder="12345.67 বা ১২৩৪৫.৬৭"></textarea></div><div class="btn-row"><button class="btn btn-primary" data-action="digits-bn">English → বাংলা অঙ্ক</button><button class="btn" data-action="digits-en">বাংলা → English অঙ্ক</button><button class="btn" data-action="words-bn">বাংলা কথায় লিখুন</button></div><div class="field" style="margin-top:14px"><label>ফলাফল</label><textarea id="bn-output" readonly></textarea></div></section><section class="card"><h3 class="card-title">ব্যবহারের নোট</h3>${notice('দশমিক সংখ্যাকে “দশমিক” শব্দ দিয়ে এবং প্রতিটি দশমিক অঙ্ক আলাদা করে লেখা হয়।')}${notice('সংখ্যার কথায় রূপান্তর ৯৯৯,৯৯৯,৯৯৯,৯৯৯ পর্যন্ত সমর্থিত; আইনি দলিলের বানান/রীতি যাচাই করে নিন।')}</section></div>`;
+}
+function renderPDF() {
+  return `<div class="grid grid-2"><section class="card"><h3 class="card-title">PDF পৃষ্ঠা → JPG / PNG</h3><div class="card-desc">একাধিক পৃষ্ঠার PDF-এর প্রতিটি পৃষ্ঠা ইমেজ হিসেবে রেন্ডার হবে।</div><div class="field" style="margin:13px 0"><label>PDF ফাইল</label><input id="pdf-file" type="file" accept="application/pdf,.pdf"></div><div class="form-grid"><div class="field"><label>ফরম্যাট</label><select id="pdf-format"><option value="jpeg">JPG</option><option value="png">PNG</option></select></div><div class="field"><label>Scale / Quality</label><select id="pdf-scale"><option value="1.5">Standard</option><option value="2">High</option><option value="3">Very High</option></select></div></div><button class="btn btn-primary" style="margin-top:12px" data-action="pdf-convert">PDF থেকে ইমেজ তৈরি</button><div id="pdf-status" class="help" style="margin-top:10px">PDF.js প্রথম ব্যবহারে ইন্টারনেট থেকে লোড হতে পারে; পরে সার্ভিস ওয়ার্কার cache করলে অফলাইনেও কাজ করতে পারে।</div></section>
+  <section class="card"><h3 class="card-title">JPG / PNG → PDF</h3><div class="card-desc">নির্বাচিত ইমেজকে print-ready পৃষ্ঠা হিসেবে খুলে ব্রাউজারের “Save as PDF” ব্যবহার করুন।</div><div class="field" style="margin:13px 0"><label>ইমেজ ফাইল</label><input id="image-to-pdf" type="file" accept="image/png,image/jpeg,image/webp"></div><button class="btn" data-action="image-to-pdf">PDF হিসেবে প্রিন্ট খুলুন</button><div class="help" style="margin-top:12px">ব্রাউজার প্রিন্ট ডায়ালগের Destination থেকে “Save as PDF” নির্বাচন করুন।</div></section></div>`;
+}
+function renderProjects() {
+  const items=state.projects.map(p=>`<div class="project-row"><div style="min-width:0"><div class="project-name">${esc(p.name)}</div><div class="project-meta">${new Date(p.updatedAt).toLocaleString('bn-BD')} · ${(p.drawing?.points||[]).length} points</div></div><div class="btn-row"><button class="btn btn-small" data-open-project="${esc(p.id)}">খুলুন</button><button class="btn btn-small" data-duplicate-project="${esc(p.id)}">কপি</button><button class="btn btn-small" data-rename-project="${esc(p.id)}">নাম</button><button class="btn btn-small btn-danger" data-delete-project="${esc(p.id)}">মুছুন</button></div></div>`).join('');
+  return `<div class="grid grid-2"><section class="card"><div class="card-header"><div><h3 class="card-title">সংরক্ষিত প্রকল্প</h3><div class="card-desc">IndexedDB-তে লোকাল সংরক্ষণ · নেটওয়ার্ক ছাড়াই ব্যবহার</div></div>${btn('＋ নতুন প্রকল্প','new-project',true)}</div>${items||'<div class="empty">প্রকল্প নেই। নতুন প্রকল্প তৈরি করুন।</div>'}</section><section class="card"><h3 class="card-title">ব্যাকআপ ও স্থানান্তর</h3><div class="card-desc">JSON ব্যাকআপে প্রকল্পের গণনা, স্থানাঙ্ক ও নোট থাকে।</div><div class="btn-row" style="margin:14px 0">${btn('বর্তমান প্রকল্প JSON','export-project',true)}${btn('সব প্রকল্প JSON','export-all-projects')}</div><div class="field"><label>JSON ব্যাকআপ ইমপোর্ট</label><input id="project-import" type="file" accept="application/json,.json"></div><div class="help" style="margin-top:10px">ইমপোর্ট করা প্রকল্প একই ID হলে পুরনো রেকর্ডটি প্রতিস্থাপিত হবে। ইমপোর্টের আগে ব্যাকআপ রাখুন।</div></section></div>`;
+}
+function renderSettings() {
+  const rows=Object.entries(state.unitProfile.units).map(([k,u])=>`<tr><td>${esc(u.bn)} <span class="help">(${esc(k)})</span></td><td><input type="number" step="any" min="0.0000001" data-unit-factor="${k}" value="${u.sqft}" style="width:150px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--text)"></td><td>sq ft</td></tr>`).join('');
+  return `<div class="grid grid-2"><section class="card"><h3 class="card-title">প্রদর্শন ও ভাষা</h3><div class="project-row"><div><div class="project-name">রঙের থিম</div><div class="project-meta">Light / Dark</div></div><button class="btn" data-action="theme">${state.theme==='dark'?'Light mode':'Dark mode'}</button></div><div class="project-row"><div><div class="project-name">ইউনিট প্রোফাইল</div><div class="project-meta">${esc(state.unitProfile.name)}</div></div><button class="btn" data-action="reset-units">ডিফল্ট পুনরুদ্ধার</button></div>${notice('অ্যাপের মূল UI বাংলা। কিছু প্রযুক্তিগত ক্ষেত্র/ফাইল ফরম্যাট ইংরেজি নামেই রাখা হয়েছে।')}</section><section class="card"><h3 class="card-title">এলাকার একক মান কাস্টমাইজ</h3><div class="card-desc">নিচের প্রতিটি মান হলো ওই এককের সমান Square Feet। স্থানীয় রেজিস্ট্রি / মৌজা অনুযায়ী সম্পাদনা করুন।</div><div class="table-wrap" style="margin-top:12px;max-height:370px"><table><thead><tr><th>একক</th><th>sq ft ফ্যাক্টর</th><th>বেস</th></tr></thead><tbody>${rows}</tbody></table></div><button class="btn btn-primary" style="margin-top:12px" data-action="save-unit-factors">ইউনিট মান সংরক্ষণ</button></section></div><div class="card" style="margin-top:16px"><h3 class="card-title">সিস্টেম অবস্থা ও সীমাবদ্ধতা</h3><div class="grid grid-2" style="margin-top:12px"><div>${notice('অফলাইন: অ্যাপের HTML/CSS/JS ও core calculations cache করা হয়। প্রথমবার PDF.js dependency cache করতে নেটওয়ার্ক লাগতে পারে.')}</div><div>${notice('মাপজোক: Canvas sketch বাস্তব মাপ নয় যতক্ষণ না নির্ভরযোগ্য control distance দিয়ে scale calibration করা হয়.')}</div><div>${notice('CAD: বর্তমান DXF export 2D LWPOLYLINE; পূর্ণ DWG editing, topology repair ও native TIFF decoder নেই.')}</div><div>${notice('গাণিতিক বণ্টন: বর্তমান automatic partition convex polygon-এর জন্য। concave/curved parcel এবং access-road allocation আলাদা উন্নয়ন প্রয়োজন.')}</div></div></div>`;
+}
+function renderReports() {
+  return `<div class="grid grid-2"><section class="card"><h3 class="card-title">জরিপ রিপোর্ট</h3><div class="card-desc">বর্তমান প্রকল্প ও ড্রয়িংয়ের পরিমাপসহ print-ready রিপোর্ট।</div><div class="form-grid" style="margin-top:13px">${inputField('প্রকল্প / মালিকের নাম','report-owner',state.project.owner||'')}${inputField('মৌজা / ঠিকানা','report-location',state.project.location||'')}</div><div class="field" style="margin-top:12px"><label>নোট</label><textarea id="report-notes">${esc(state.project.notes||'')}</textarea></div><div class="btn-row" style="margin-top:12px">${btn('রিপোর্ট Preview','report-preview',true)}${btn('প্রকল্প JSON','export-project')}</div></section><section class="card"><h3 class="card-title">রিপোর্টে অন্তর্ভুক্ত থাকবে</h3>${notice('প্রকল্পের নাম, owner/location, ড্রয়িং সীমানা, স্থানাঙ্ক, বাহু, কোণ, পরিসীমা, ক্ষেত্রফল, একক রূপান্তর, গণনা পদ্ধতি এবং তারিখ।')}${notice('PDF আউটপুটের জন্য ব্রাউজারের Print → Save as PDF ব্যবহার করুন। PNG / JPG ড্রয়িং আলাদাভাবে CAD Workspace থেকে এক্সপোর্ট করা যায়.')}</section></div><div id="print-report" class="hidden"></div>`;
+}
+
+function render() {
+  state.drawing?.destroy();state.drawing=null;
+  let content='';
+  switch(state.view) {
+    case 'home': content=renderHome();break;
+    case 'measurement': content=renderMeasurement();break;
+    case 'division': content=renderDivision();break;
+    case 'quadrilateral': content=renderQuadrilateral();break;
+    case 'triangle': content=renderTriangle();break;
+    case 'irregular': content=renderIrregular();break;
+    case 'curves': content=renderCurves();break;
+    case 'mouza': content=drawingWorkspace(true);break;
+    case 'cad': content=drawingWorkspace(false);break;
+    case 'totalstation': content=renderTotalStation();break;
+    case 'khatian': content=renderKhatian();break;
+    case 'units': content=renderUnits();break;
+    case 'bengali': content=renderBengali();break;
+    case 'pdf': content=renderPDF();break;
+    case 'projects': content=renderProjects();break;
+    case 'settings': content=renderSettings();break;
+    case 'reports': content=renderReports();break;
+    default: content=renderHome();
+  }
+  root.innerHTML=renderShell(content);
+  bindGlobalEvents();
+  if(['measurement','mouza','cad'].includes(state.view)) initDrawing();
+}
+
+function bindGlobalEvents() {
+  root.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',()=>{state.view=el.dataset.nav;state.sidebarOpen=false;render();}));
+  if(!root.dataset.actionsDelegated){
+    root.addEventListener('click',event=>{const el=event.target.closest('[data-action]');if(el&&root.contains(el))handleAction(el.dataset.action,el);});
+    root.dataset.actionsDelegated='1';
+  }
+  root.querySelectorAll('[data-open-project]').forEach(el=>el.addEventListener('click',()=>openProject(el.dataset.openProject)));
+  root.querySelectorAll('[data-duplicate-project]').forEach(el=>el.addEventListener('click',()=>duplicateProject(el.dataset.duplicateProject)));
+  root.querySelectorAll('[data-rename-project]').forEach(el=>el.addEventListener('click',()=>renameProject(el.dataset.renameProject)));
+  root.querySelectorAll('[data-delete-project]').forEach(el=>el.addEventListener('click',()=>removeProject(el.dataset.deleteProject)));
+  root.querySelectorAll('form').forEach(form=>form.addEventListener('submit',event=>handleForm(event,form)));
+  root.querySelector('#triangle-mode')?.addEventListener('change',e=>{state.triMode=e.target.value;state.triangleResult=null;render();});
+  root.querySelector('#curve-mode')?.addEventListener('change',e=>{state.curveMode=e.target.value;render();});
+  root.querySelector('#map-image')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(f) { state.drawing?.setBackground(f); const reader=new FileReader();reader.onload=()=>{state.project.drawing.backgroundDataUrl=reader.result;scheduleSave();};reader.readAsDataURL(f);toast('ম্যাপ ব্যাকগ্রাউন্ড লোড হয়েছে।'); }});
+  root.querySelector('#scale-factor')?.addEventListener('change',e=>{state.drawing?.setScale(e.target.value);updateDrawingStats();});
+  root.querySelectorAll('[data-tool]').forEach(el=>el.addEventListener('click',()=>{state.drawing?.setTool(el.dataset.tool);root.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b===el));}));
+  root.querySelector('#ts-file')?.addEventListener('change',handleTSFile);
+  root.querySelector('#pdf-file')?.addEventListener('change',e=>{state.pdfFile=e.target.files?.[0]||null;});
+  root.querySelector('#image-to-pdf')?.addEventListener('change',e=>{state.imageFile=e.target.files?.[0]||null;});
+  root.querySelector('#project-import')?.addEventListener('change',handleProjectImport);
+}
+
+function initDrawing() {
+  const canvas=root.querySelector('#survey-canvas');if(!canvas)return;
+  const d=state.project.drawing||{points:[],scaleMPerUnit:1,closed:false};
+  state.drawing=new DrawingCanvas(canvas,{points:d.points||[],scaleMPerUnit:d.scaleMPerUnit??1,onChange:snapshot=>{
+    state.project.drawing={...state.project.drawing,...snapshot};
+    scheduleSave();updateDrawingStats();
+  },onCalibrate:measuredUnits=>{
+    const known=Number(root.querySelector('#known-distance')?.value);
+    if(!Number.isFinite(known)||known<=0||!Number.isFinite(measuredUnits)||measuredUnits<=0){toast('পরিচিত দূরত্ব ও control line সঠিক হতে হবে।');return;}
+    state.drawing.setScale(known/measuredUnits);
+    state.drawing.setTool('draw');
+    root.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool==='draw'));
+    toast(`স্কেল সেট হয়েছে: ${fmt(known/measuredUnits,8)} m/unit`);
+  }});
+  if(d.closed&&d.points?.length>=3)state.drawing.closed=true;
+  if(d.backgroundDataUrl)state.drawing.setBackgroundData(d.backgroundDataUrl);
+  state.drawing.render();updateDrawingStats();
+}
+function updateDrawingStats() {
+  const el=root.querySelector('#drawing-stats');if(!el||!state.drawing)return;
+  const p=state.drawing.points,s=state.drawing.scaleMPerUnit;
+  let area=null,perimeter=null;
+  if(state.drawing.closed&&p.length>=3){try{const m=polygonMetrics(p);area=m.area*s*s;perimeter=m.perimeter*s}catch{}}
+  el.innerHTML=`${resultBox('ক্ষেত্রফল',area==null?'—':fmt(area,3),'m²')}${resultBox('পরিসীমা',perimeter==null?'—':fmt(perimeter,3),'m')}${resultBox('বিন্দু',String(p.length),'টি')}`;
+  const detail=root.querySelector('#drawing-boundaries');
+  if(detail){if(state.drawing.closed&&p.length>=3){try{const m=polygonMetrics(p);detail.innerHTML=`<div class="table-wrap"><table><thead><tr><th>বাহু</th><th>দৈর্ঘ্য (m)</th><th>কোণ</th><th>ডিগ্রি</th></tr></thead><tbody>${m.sides.map((v,i)=>`<tr><td>${i+1}</td><td>${fmt(v*s,3)}</td><td>${i+1}</td><td>${fmt(m.angles[i],3)}°</td></tr>`).join('')}</tbody></table></div>`}catch{detail.innerHTML=''}}else detail.innerHTML='';}
+  const status=root.querySelector('#drawing-status');if(status)status.textContent=`${p.length} পয়েন্ট · ${state.drawing.closed?'বন্ধ':'খোলা'}`;
+}
+function scheduleSave() {
+  clearTimeout(state.autoSaveTimer);
+  state.autoSaveTimer=setTimeout(async()=>{await saveProject(state.project);state.projects=await listProjects();},450);
+}
+async function saveCurrent(show=true) {
+  if(!state.project)return;
+  await saveProject(state.project);state.projects=await listProjects();
+  if(show)toast('প্রকল্প সংরক্ষণ হয়েছে');
+}
+async function openProject(id) {
+  const p=state.projects.find(x=>x.id===id);if(!p)return;
+  state.project=structuredClone(p);state.view='home';state.divisionResult=null;state.triangleResult=null;state.quadResult=null;render();toast('প্রকল্প খোলা হয়েছে');
+}
+async function duplicateProject(id) {
+  const p=state.projects.find(x=>x.id===id);if(!p)return;
+  const copy=structuredClone(p);copy.id=globalThis.crypto?.randomUUID?.()||`lm-${Date.now()}`;copy.name=`${p.name} — কপি`;copy.createdAt=Date.now();copy.updatedAt=Date.now();
+  await saveProject(copy);state.projects=await listProjects();render();toast('প্রকল্প কপি হয়েছে');
+}
+async function renameProject(id) {
+  const p=state.projects.find(x=>x.id===id);if(!p)return;
+  const name=prompt('নতুন প্রকল্পের নাম',p.name);if(!name?.trim())return;
+  p.name=name.trim();await saveProject(p);if(state.project.id===id)state.project=p;state.projects=await listProjects();render();toast('নাম পরিবর্তন হয়েছে');
+}
+async function removeProject(id) {
+  const p=state.projects.find(x=>x.id===id);if(!p)return;
+  if(!confirm(`“${p.name}” প্রকল্পটি মুছবেন?`))return;
+  await deleteProject(id);state.projects=await listProjects();
+  if(state.project.id===id){state.project=state.projects[0]||createProject('নতুন জরিপ প্রকল্প');await saveProject(state.project);state.projects=await listProjects();}
+  render();toast('প্রকল্প মুছে ফেলা হয়েছে');
+}
+
+async function handleForm(event,form) {
+  event.preventDefault();const fd=new FormData(form);const v=Object.fromEntries(fd.entries());
+  try {
+    switch(form.id) {
+      case 'add-point-form': {
+        const points=state.drawing.points.concat([{x:Number(v.x),y:Number(v.y)}]);state.drawing.setPoints(points,false);break;
+      }
+      case 'quad-form': {
+        const r=quadrilateralFromSidesDiagonal(v.qAB,v.qBC,v.qCD,v.qDA,v.qAC);state.quadResult=r;state.project.calculations ||= {};state.project.calculations.quadrilateral=r;scheduleSave();
+        root.querySelector('#quad-result').innerHTML=renderQuadResult(r);break;
+      }
+      case 'triangle-form': {
+        let r;
+        if(state.triMode==='SSS')r=triangleSSS(v.ta,v.tb,v.tc);
+        if(state.triMode==='SAS')r=triangleSAS(v.ta,v.tangle,v.tb);
+        if(state.triMode==='ASA')r=triangleASA(v.tc,v.tangleA,v.tangleB);
+        if(state.triMode==='AAS')r=triangleAAS(v.tknown,v.tangleA,v.tangleB,v.topposite);
+        if(state.triMode==='RIGHT')r=triangleRight(v.tbase,v.theight);
+        state.triangleResult=r;state.project.calculations ||= {};state.project.calculations.triangle=r;scheduleSave();root.querySelector('#triangle-result').innerHTML=renderTriangleResult(r);break;
+      }
+      case 'division-form': {
+        const points=state.project.drawing?.points||[];
+        const ratios=String(v.ratios).split(/[;,\s]+/).filter(Boolean).map(Number);
+        const requestedCount=Number(v['division-count']);
+        if(!Number.isInteger(requestedCount)||requestedCount<2||requestedCount>20)throw new Error('অংশের সংখ্যা ২ থেকে ২০-এর মধ্যে পূর্ণসংখ্যা হতে হবে।');
+        if(ratios.length!==requestedCount)throw new Error(`অংশের সংখ্যা ${requestedCount}, কিন্তু অনুপাত দেওয়া হয়েছে ${ratios.length}টি।`);
+        const r=divideConvexPolygon(points,ratios,v['division-angle']);
+        const scale=Number(state.project.drawing.scaleMPerUnit||1);
+        r.pieces=r.pieces.map(p=>({...p,areaM2:p.area*scale*scale}));r.originalAreaM2=r.originalArea*scale*scale;
+        state.divisionResult=r;state.project.calculations ||= {};state.project.calculations.division=r;scheduleSave();root.querySelector('#division-result').innerHTML=renderDivisionResult(r);break;
+      }
+      case 'irregular-form': {
+        const points=v.coordinates.trim().split(/\r?\n/).filter(Boolean).map((line,i)=>{const parts=line.trim().split(/[\s,;]+/);if(parts.length<2)throw new Error(`লাইন ${i+1}: X,Y দরকার।`);return{x:Number(parts[0]),y:Number(parts[1])};});
+        const m=polygonMetrics(points);state.irregularResult={...m,count:points.length,method:'Shoelace formula'};state.project.calculations ||= {};state.project.calculations.irregular=state.irregularResult;scheduleSave();root.querySelector('#irregular-result').innerHTML=renderIrregularResult(state.irregularResult);break;
+      }
+      case 'offset-form': {
+        const offsets=v.offsets.split(/[;,\s]+/).filter(Boolean).map(Number);
+        const area=v.rule==='simpson'?simpsonsRule(offsets,v.interval):trapezoidalRule(offsets,v.interval);
+        state.irregularResult={area,method:v.rule==='simpson'?"Simpson's 1/3 rule":'Trapezoidal rule'};state.project.calculations ||= {};state.project.calculations.irregular=state.irregularResult;scheduleSave();root.querySelector('#irregular-result').innerHTML=renderIrregularResult(state.irregularResult);break;
+      }
+      case 'curve-form': {
+        let r,method='';
+        if(state.curveMode==='circle'){r=circleMetrics(v.cr);method='Area = πr²; circumference = 2πr';}
+        if(state.curveMode==='ellipse'){r=ellipseMetrics(v.ca,v.cb);method='Area = πab; perimeter is Ramanujan approximation';}
+        if(state.curveMode==='sector'){r=sectorMetrics(v.cr,v.cangle);method='Sector area = πr²θ/360';}
+        if(state.curveMode==='segment'){r=segmentMetrics(v.cr,v.cangle);method='Segment = sector − triangle';}
+        if(state.curveMode==='semi'){r=semiCircleMetrics(v.cr);method='Semicircle area = πr²/2';}
+        if(state.curveMode==='quarter'){r=quarterCircleMetrics(v.cr);method='Quarter-circle area = πr²/4';}
+        if(state.curveMode==='trapezium'){r=trapeziumMetrics(v.ca,v.cb,v.ch);method='Area = (a+b)h/2';}
+        if(state.curveMode==='maxquad'){r=maximumQuadrilateralAreaFromSides(v.ca,v.cb,v.cc,v.cd);method=r.method;}
+        root.querySelector('#curve-result').innerHTML=`<div class="result-grid">${Object.entries(r).filter(([k,val])=>typeof val==='number').slice(0,3).map(([k,val])=>resultBox(esc(k),fmt(val,4),'unit² / unit')).join('')}</div><div class="help" style="margin-top:12px">${esc(method)}</div>`;break;
+      }
+      case 'ts-map-form': {
+        const mapping={};for(const key of ['point','x','y','z'])mapping[key]=v[key]===''?null:Number(v[key]);
+        const pts=mapCoordinateRows(state.tsParsed,mapping);state.tsPoints=pts;state.project.calculations ||= {};state.project.calculations.totalStationPoints=pts;scheduleSave();root.querySelector('#ts-result').innerHTML=renderTSResult(pts);break;
+      }
+      case 'khatian-form': {
+        const total=Number(v['kh-total']);if(!Number.isFinite(total)||total<0)throw new Error('মোট জমির পরিমাণ সঠিক নয়।');
+        const unit=v['kh-unit'];const rows=[...form.querySelectorAll('[data-owner-row]')];
+        const owners=rows.map(row=>{
+          const name=row.querySelector('[name="ownerName"]').value.trim()||'নামহীন মালিক';
+          const raw=row.querySelector('[name="ownerShare"]').value.trim();const type=row.querySelector('[name="ownerType"]').value;
+          let share;
+          if(type==='percent')share=Number(raw)/100;
+          else if(raw.includes('/')){const parts=raw.split('/');if(parts.length!==2)throw new Error(`${name}: ভগ্নাংশ সঠিক নয়।`);const [a,b]=parts.map(Number);if(!Number.isFinite(a)||!Number.isFinite(b)||b===0)throw new Error(`${name}: ভগ্নাংশ সঠিক নয়।`);share=a/b;}
+          else share=Number(raw);
+          if(!Number.isFinite(share)||share<0)throw new Error(`${name}: শেয়ার সঠিক নয়।`);
+          return{name,share,area:total*share};
+        });
+        const shareSum=owners.reduce((s,o)=>s+o.share,0);if(shareSum>1+1e-9)throw new Error('মোট মালিকানা ১০০%-এর বেশি হয়েছে।');
+        const areaSqft=convertArea(total,unit,'sqft',state.unitProfile);
+        state.khatianResult={total,unit,allocated:total*shareSum,remaining:total*(1-shareSum),owners:owners.map(o=>({...o,areaSqm:convertArea(o.area,unit,'sqm',state.unitProfile)})),shareSum,khatian:v['kh-khatian'],dag:v['kh-dag'],areaSqft};state.project.calculations ||= {};state.project.calculations.khatian=state.khatianResult;scheduleSave();
+        root.querySelector('#khatian-result').innerHTML=renderKhatianResult(state.khatianResult);break;
+      }
+      case 'unit-form': {
+        const value=Number(v['unit-value']);const result=convertArea(value,v['unit-from'],v['unit-to'],state.unitProfile);
+        root.querySelector('#unit-main-result').innerHTML=`<div class="result-box"><div class="result-label">রূপান্তরিত মান</div><div class="result-value">${fmt(result,8)}</div><div class="result-unit">${esc(state.unitProfile.units[v['unit-to']].label)}</div></div>`;
+        const all=convertToAllUnits(value,v['unit-from'],state.unitProfile);
+        root.querySelector('#unit-all-result').innerHTML=`<div class="table-wrap"><table><thead><tr><th>একক</th><th>সমমান</th></tr></thead><tbody>${Object.entries(all).map(([k,val])=>`<tr><td>${esc(state.unitProfile.units[k].bn)}</td><td class="mono">${fmt(val,8)}</td></tr>`).join('')}</tbody></table></div>`;break;
+      }
+      case 'report-form': break;
+    }
+  } catch(error) {
+    const target=form.parentElement?.querySelector('[id$="-result"]');
+    if(target)target.innerHTML=notice(esc(error.message),'error');else toast(error.message||'হিসাব সম্পন্ন হয়নি');
+  }
+}
+
+async function handleTSFile(event) {
+  const file=event.target.files?.[0];if(!file)return;
+  try {
+    const text=await file.text();
+    if(/\.(xyz|pts)$/i.test(file.name)) {
+      state.tsPoints=parseXYZ(text);state.tsParsed=null;state.project.calculations ||= {};state.project.calculations.totalStationPoints=state.tsPoints;scheduleSave();
+      root.querySelector('#ts-result').innerHTML=renderTSResult(state.tsPoints);
+      root.querySelector('#ts-map-form')?.remove();toast(`${state.tsPoints.length}টি XYZ point import হয়েছে`);
+    } else {
+      state.tsParsed=parseCSV(text);if(!state.tsParsed.headers.length)throw new Error('CSV ফাইলটি খালি।');
+      state.tsPoints=[];render();
+    }
+  } catch(error) { toast(`ইমপোর্ট ব্যর্থ: ${error.message}`); }
+}
+
+async function handleProjectImport(event) {
+  const file=event.target.files?.[0];if(!file)return;
+  try {
+    const data=JSON.parse(await file.text());const items=Array.isArray(data)?data:[data];
+    let count=0;
+    for(const p of items){if(!p?.id||!p?.name)continue;await saveProject(p);count++;}
+    state.projects=await listProjects();toast(`${count}টি প্রকল্প ইমপোর্ট হয়েছে`);render();
+  } catch(error){toast(`JSON ইমপোর্ট ব্যর্থ: ${error.message}`);}
+}
+
+async function handleAction(action,el) {
+  try {
+    switch(action) {
+      case 'menu':state.sidebarOpen=!state.sidebarOpen;root.querySelector('#sidebar')?.classList.toggle('open',state.sidebarOpen);break;
+      case 'theme':setTheme(state.theme==='dark'?'light':'dark');render();break;
+      case 'quick-save':await saveCurrent();break;
+      case 'go-projects':state.view='projects';render();break;
+      case 'new-project': {
+        const name=prompt('নতুন প্রকল্পের নাম','নতুন জরিপ প্রকল্প');if(!name?.trim())break;
+        state.project=createProject(name.trim());await saveCurrent(false);state.projects=await listProjects();state.view='measurement';render();toast('নতুন প্রকল্প তৈরি হয়েছে');break;
+      }
+      case 'close-boundary':state.drawing?.closeBoundary();break;
+      case 'undo-point':state.drawing?.undo();break;
+      case 'redo-point':state.drawing?.redo();break;
+      case 'toggle-grid':state.drawing?.setGrid(!state.drawing.grid);break;
+      case 'clear-drawing':if(confirm('সব ড্রয়িং পয়েন্ট মুছবেন?'))state.drawing?.clear();break;
+      case 'fit-drawing':state.drawing?.fit();break;
+      case 'zoom-in':state.drawing?.zoomBy(1.25);break;
+      case 'zoom-out':state.drawing?.zoomBy(.8);break;
+      case 'export-drawing': {
+        if(!state.drawing)break;
+        const blob=await state.drawing.exportPNG();downloadBlob(blob,`${safeFilename(state.project.name)}-drawing.png`);break;
+      }
+      case 'export-drawing-pdf': {
+        if(!state.drawing)break;
+        const data=state.drawing.canvas.toDataURL('image/png');
+        const win=window.open('','_blank');if(!win)throw new Error('Popup blocked: browser popup permission দিন।');
+        win.document.write(`<!doctype html><html><head><title>${esc(state.project.name)} drawing</title><style>@page{size:A4 landscape;margin:8mm}body{margin:0;display:grid;place-items:center}img{max-width:100%;max-height:96vh;object-fit:contain}</style></head><body><img src="${data}" onload="setTimeout(()=>window.print(),250)"></body></html>`);win.document.close();break;
+      }
+      case 'export-drawing-jpg': {
+        if(!state.drawing)break;
+        const blob=await new Promise((resolve,reject)=>state.drawing.canvas.toBlob(b=>b?resolve(b):reject(new Error('Canvas JPG export failed.')),'image/jpeg',.92));
+        downloadBlob(blob,`${safeFilename(state.project.name)}-drawing.jpg`);break;
+      }
+      case 'export-drawing-dxf': {
+        const pts=state.project.drawing.points||[];const txt=pointsToDXF(pts,{closed:!!state.project.drawing.closed});downloadText(txt,`${safeFilename(state.project.name)}.dxf`,'application/dxf');break;
+      }
+      case 'quad-max': {
+        const form=root.querySelector('#quad-form');const v=Object.fromEntries(new FormData(form));
+        const r=maximumQuadrilateralAreaFromSides(v.qAB,v.qBC,v.qCD,v.qDA);
+        state.quadResult={...r,perimeter:[v.qAB,v.qBC,v.qCD,v.qDA].reduce((s,x)=>s+Number(x),0)};state.project.calculations ||= {};state.project.calculations.quadrilateral=state.quadResult;scheduleSave();
+        root.querySelector('#quad-result').innerHTML=`<div class="result-grid">${resultBox('সর্বোচ্চ ক্ষেত্রফল',fmt(r.area,4),'m²')}${resultBox('পরিসীমা',fmt(state.quadResult.perimeter,4),'m')}</div><div class="help" style="margin-top:10px">${esc(r.method)}. এটি cyclic quadrilateral-এর সর্বোচ্চ ক্ষেত্রফল, নির্দিষ্ট আকৃতির field survey নয়।</div>`;break;
+      }
+      case 'use-equal-ratios': {
+        const n=Math.max(2,Math.min(20,Number(root.querySelector('#division-count')?.value||2)));
+        root.querySelector('#division-ratios').value=Array(n).fill(1).join(',');break;
+      }
+      case 'load-irregular-drawing': {
+        const pts=state.project.drawing.points||[];if(pts.length<3)throw new Error('বর্তমান ড্রয়িংয়ে অন্তত ৩টি পয়েন্ট দরকার।');
+        root.querySelector('#irregular-coords').value=pts.map(p=>`${p.x},${p.y}`).join('\n');break;
+      }
+      case 'add-owner':root.querySelector('#owners-list').insertAdjacentHTML('beforeend',ownerRow(root.querySelectorAll('[data-owner-row]').length));break;
+      case 'remove-owner':if(root.querySelectorAll('[data-owner-row]').length>1)el.closest('[data-owner-row]')?.remove();break;
+      case 'print-khatian':printKhatian();break;
+      case 'digits-bn':root.querySelector('#bn-output').value=toBengaliDigits(root.querySelector('#bn-input').value);break;
+      case 'digits-en':root.querySelector('#bn-output').value=toEnglishDigits(root.querySelector('#bn-input').value);break;
+      case 'words-bn':root.querySelector('#bn-output').value=numberToBengaliWords(root.querySelector('#bn-input').value);break;
+      case 'ts-to-drawing': {
+        if(state.tsPoints.length<2)throw new Error('CAD drawing-এ পাঠাতে অন্তত ২টি point দরকার।');
+        state.project.drawing={points:state.tsPoints.map(p=>({x:p.x,y:p.y})),scaleMPerUnit:1,closed:state.tsPoints.length>=3};
+        state.view='cad';scheduleSave();render();toast('Total Station point CAD drawing-এ পাঠানো হয়েছে');break;
+      }
+      case 'ts-export-csv':downloadText(pointsToCSV(state.tsPoints),`${safeFilename(state.project.name)}-points.csv`,'text/csv;charset=utf-8');break;
+      case 'ts-export-dxf':downloadText(pointsToDXF(state.tsPoints,{closed:true}),`${safeFilename(state.project.name)}-points.dxf`,'application/dxf');break;
+      case 'pdf-convert':await convertPdf();break;
+      case 'image-to-pdf':openImagePrint();break;
+      case 'export-project':downloadText(JSON.stringify(state.project,null,2),`${safeFilename(state.project.name)}.json`,'application/json');break;
+      case 'export-all-projects':downloadText(JSON.stringify(state.projects,null,2),'landmaster-bd-backup.json','application/json');break;
+      case 'save-unit-factors':saveUnitFactors();break;
+      case 'reset-units':if(confirm('ডিফল্ট ইউনিট ফ্যাক্টর পুনরুদ্ধার করবেন?')){state.unitProfile=structuredClone(DEFAULT_UNIT_PROFILE);localStorage.setItem('lm-unit-profile',JSON.stringify(state.unitProfile));render();}break;
+      case 'report-preview':createReportPreview();break;
+    }
+  } catch(error) { toast(error.message||'কাজটি সম্পন্ন করা যায়নি'); }
+}
+
+function safeFilename(value) { return String(value||'landmaster').normalize('NFKD').replace(/[^a-z0-9-_]+/gi,'-').replace(/^-|-$/g,'').slice(0,60)||'landmaster'; }
+function saveUnitFactors() {
+  const edits=[...root.querySelectorAll('[data-unit-factor]')].map(el=>({key:el.dataset.unitFactor,value:Number(el.value)}));
+  const invalid=edits.find(item=>!Number.isFinite(item.value)||item.value<=0);
+  if(invalid)throw new Error(`একক ${invalid.key}-এর ফ্যাক্টর অবশ্যই শূন্যের বেশি সংখ্যা হতে হবে।`);
+  edits.forEach(item=>{state.unitProfile.units[item.key].sqft=item.value;});
+  localStorage.setItem('lm-unit-profile',JSON.stringify(state.unitProfile));toast('কাস্টম ইউনিট ফ্যাক্টর সংরক্ষিত হয়েছে');
+}
+
+async function convertPdf() {
+  const file=state.pdfFile || root.querySelector('#pdf-file')?.files?.[0];if(!file)throw new Error('প্রথমে PDF ফাইল নির্বাচন করুন।');
+  const status=root.querySelector('#pdf-status');status.textContent='PDF.js লোড হচ্ছে…';
+  const pdfjs=await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
+  const bytes=await file.arrayBuffer();const doc=await pdfjs.getDocument({data:bytes}).promise;
+  const format=root.querySelector('#pdf-format').value;const scale=Number(root.querySelector('#pdf-scale').value);
+  for(let n=1;n<=doc.numPages;n++){
+    const page=await doc.getPage(n),viewport=page.getViewport({scale});
+    const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+    await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,format==='jpeg'?'image/jpeg':'image/png',.92));
+    downloadBlob(blob,`${safeFilename(file.name.replace(/\.pdf$/i,''))}-page-${n}.${format==='jpeg'?'jpg':'png'}`);
+  }
+  status.textContent=`সম্পন্ন: ${doc.numPages} পৃষ্ঠা ইমেজ হিসেবে রপ্তানি হয়েছে।`;
+}
+
+function openImagePrint() {
+  const file=state.imageFile||root.querySelector('#image-to-pdf')?.files?.[0];if(!file)throw new Error('প্রথমে JPG বা PNG নির্বাচন করুন।');
+  const url=URL.createObjectURL(file);const win=window.open('','_blank');if(!win){URL.revokeObjectURL(url);throw new Error('Popup blocked: browser popup permission দিন।');}
+  win.document.write(`<!doctype html><html><head><title>Image to PDF</title><style>@page{size:auto;margin:8mm}body{margin:0;display:grid;place-items:center}img{max-width:100%;max-height:98vh;object-fit:contain}</style></head><body><img src="${url}" onload="setTimeout(()=>window.print(),250)"></body></html>`);win.document.close();
+}
+
+function printKhatian() {
+  const r=state.khatianResult;if(!r)throw new Error('আগে মালিকানা হিসাব করুন।');
+  const html=`<html lang="bn"><head><meta charset="utf-8"><title>Khatian Report</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#17313a}h1{font-size:22px}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border:1px solid #ccd5d8;padding:9px;text-align:left}th{background:#eef5f4}.sig{display:flex;justify-content:space-between;margin-top:70px}</style></head><body><h1>LandMaster BD — মালিকানা বণ্টন রিপোর্ট</h1><p>খতিয়ান: ${esc(r.khatian||'—')} · দাগ: ${esc(r.dag||'—')}</p><p>মোট জমি: ${fmt(r.total,5)} ${esc(r.unit)} · বণ্টিত: ${fmt(r.allocated,5)} · অবশিষ্ট: ${fmt(r.remaining,5)}</p><table><tr><th>মালিক</th><th>শেয়ার</th><th>জমি</th><th>m²</th></tr>${r.owners.map(o=>`<tr><td>${esc(o.name)}</td><td>${fmt(o.share*100,3)}%</td><td>${fmt(o.area,5)} ${esc(r.unit)}</td><td>${fmt(o.areaSqm,4)}</td></tr>`).join('')}</table><div class="sig"><span>মালিকের স্বাক্ষর: __________________</span><span>জরিপকারীর স্বাক্ষর: __________________</span></div><p style="margin-top:35px">তৈরির তারিখ: ${new Date().toLocaleString('bn-BD')}</p><script>window.onload=()=>window.print()<\/script></body></html>`;
+  const w=window.open('','_blank');if(!w)throw new Error('Popup blocked');w.document.write(html);w.document.close();
+}
+
+function createReportPreview() {
+  const owner=root.querySelector('#report-owner').value;const location=root.querySelector('#report-location').value;const notes=root.querySelector('#report-notes').value;
+  state.project.owner=owner;state.project.location=location;state.project.notes=notes;scheduleSave();
+  const d=state.project.drawing||{points:[],scaleMPerUnit:1};let metrics=null;
+  if(d.closed&&d.points.length>=3){try{metrics=polygonMetrics(d.points)}catch{}}
+  const scale=Number(d.scaleMPerUnit||1);
+  const plot=metrics?`<p>ক্ষেত্রফল: ${fmt(metrics.area*scale*scale,4)} m² · পরিসীমা: ${fmt(metrics.perimeter*scale,4)} m</p><table><tr><th>বাহু</th><th>দৈর্ঘ্য (m)</th><th>অভ্যন্তরীণ কোণ</th></tr>${metrics.sides.map((s,i)=>`<tr><td>${i+1}</td><td>${fmt(s*scale,4)}</td><td>${fmt(metrics.angles[i],3)}°</td></tr>`).join('')}</table>`:'<p>বন্ধ সীমানা নেই; ক্ষেত্রফল দেখানো হয়নি।</p>';
+  const coords=(d.points||[]).map((p,i)=>`<tr><td>${i+1}</td><td>${fmt(p.x,5)}</td><td>${fmt(p.y,5)}</td></tr>`).join('');
+  const html=`<div class="print-area"><h1>LandMaster BD · ভূমি জরিপ প্রতিবেদন</h1><p><b>প্রকল্প:</b> ${esc(state.project.name)} · <b>মালিক:</b> ${esc(owner||'—')} · <b>মৌজা/ঠিকানা:</b> ${esc(location||'—')}</p><p><b>তারিখ:</b> ${new Date().toLocaleString('bn-BD')}</p><h2>সীমানা ও পরিমাপ</h2>${plot}<h2>স্থানাঙ্ক</h2><table><tr><th>Point</th><th>X / Easting</th><th>Y / Northing</th></tr>${coords}</table><h2>গণনা পদ্ধতি</h2><p>Polygon area: Shoelace formula; perimeter: Euclidean segment lengths. Scale factor: ${scale} m per drawing unit.</p><h2>নোট</h2><p>${esc(notes||'—')}</p><div style="display:flex;justify-content:space-between;margin-top:70px"><span>মালিকের স্বাক্ষর: __________________</span><span>জরিপকারীর স্বাক্ষর: __________________</span></div></div>`;
+  const el=root.querySelector('#print-report');el.innerHTML=html;el.classList.remove('hidden');setTimeout(()=>window.print(),100);
+}
+
+boot();
+
+return {};
+})();
+</script></body></html>
